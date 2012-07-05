@@ -32,6 +32,8 @@ There are several implementations of the Graph interface used in the core:
 
 To select one or the other storage type you should take a look into [OSMReader](https://github.com/karussell/GraphHopper/blob/master/core/src/main/java/de/jetsli/graph/reader/OSMReader.java#L161).
 
+To perform some real work (bidirectional dijkstra) you can use the [run.sh](https://github.com/karussell/GraphHopper/blob/master/core/run.sh) script and use DIJKSTRA=true.
+
 #### Neo4j
 
 E.g. when implementing this for neo4j you will use the internal IDs rather than a lucene index where you lookup nodes by any external ID. This will give you dramatic speed-ups. In fact that is exactly the purpose of a graph database to look up your related items via O(1) instead O(log n) or something, but even a hashmap lookup is O(1) and should be avoided!
