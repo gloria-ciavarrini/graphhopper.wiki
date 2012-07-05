@@ -9,7 +9,7 @@ See the [Readme](https://github.com/karussell/GraphHopper/blob/master/README.md)
 All spatial indices are using [spatial keys](http://karussell.wordpress.com/2012/05/23/spatial-keys-memory-efficient-geohashes/) to make them more memory efficient.
 
 * In-memory, simple [quadtree](https://github.com/karussell/GraphHopper/blob/master/core/src/main/java/de/jetsli/graph/trees/QuadTreeSimple.java)
-* Very lightweight [spatial index](https://github.com/karussell/GraphHopper/blob/master/core/src/main/java/de/jetsli/graph/storage/Location2IDIndex.java). This can be only used in combination with a Graph! E.g. you can have an index with under 30MB for dozens of millions of nodes in a Graph.
+* Very lightweight [spatial index](https://github.com/karussell/GraphHopper/blob/master/core/src/main/java/de/jetsli/graph/storage/Location2IDIndex.java). This can be only used in combination with a Graph! E.g. you can have an index with under 30MB for dozens of millions of nodes in an already existing Graph implementation.
 * A "Map<Coordinate,Long>" via on-disc or in-memory [SpatialHashtable]
 
 ## Shortest Path
