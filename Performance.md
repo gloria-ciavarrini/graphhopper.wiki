@@ -1,4 +1,4 @@
-All queries are performed on [unterfranken](http://download.geofabrik.de/osm/europe/germany/bayern/) on a dual core laptop with linux and 1.6.0_33 (same results for jdk1.7.0_05). Before measuring query time 50 warmup queries are performed. 100 routes are then randomly created. But for every storage the same random routes are choosen. Query time is in seconds.
+All queries are performed on [unterfranken](http://download.geofabrik.de/osm/europe/germany/bayern/) on a dual core laptop with linux and 1.6.0_33 (same results for jdk1.7.0_05). Before measuring query time 50 warmup queries are performed. 100 routes are then randomly created. But for every storage the same random routes are choosen. The mean query time is in seconds.
 
 <table>
 <tr>
@@ -25,8 +25,8 @@ All queries are performed on [unterfranken](http://download.geofabrik.de/osm/eur
 <tr>
 <td>Neo4J</td>
 <td>1500m</td>
-<td>2.00</td>
+<td>~1.6</td>
 <td>1.19</td>
-<td>1.12</td>
+<td>0.73</td>
 </tr>
 </table>
