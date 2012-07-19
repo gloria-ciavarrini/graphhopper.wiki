@@ -11,7 +11,9 @@ You just need to replace the artifact slf4j-simple in the pom.xml with:
 
 Then execute `mvn assembly:single` on the command line
 
-Use the jar file produced under the target folder (with dependencies!) and copy it into the libs folder of your android application, hit refresh in Eclipse (or use netbeans) and thats it!
+Use the jar file produced under the target folder (with dependencies!) and copy it into the libs folder of your android application, hit refresh in Eclipse (or use netbeans) and that's it!
+
+Warning: the current Graph implementation loads the full graph into RAM so there is a limit of around 100m^2 (1mio nodes) in order to use less than 32MB RAM. To use bigger road networks you can implement a disc base [Graph](https://github.com/karussell/GraphHopper/blob/master/core/src/main/java/de/jetsli/graph/storage/Graph.java) and [a memory bound a* algoritm](http://en.wikipedia.org/wiki/SMA*). Let me know if you need this I'll implement it for you :) !
 
 Here is an example activity I used:
 
