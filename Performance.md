@@ -1,0 +1,27 @@
+All queries are performed on [unterfranken](http://download.geofabrik.de/osm/europe/germany/bayern/) with 300MB on a dual core laptop with linux and jdk1.7.0_03. Before measuring query time 50 warmup queries are performed. 100 routes are then randomly created. But for every storage the same random routes are choosen. Query time is in seconds.
+
+<table>
+<tr>
+<th>Storage</td>
+<th>dijkstra</td>
+<th>bidirectional dijkstra ref</td>
+<th>astar</td>
+</tr>
+<tr>
+<td>MemoryGraphSafe</td>
+<td>0.44</td>
+<td>0.13</td>
+<td>0.10</td>
+</tr>
+<tr>
+<td>MMapGraph</td>
+<td>0.44</td>
+<td>0.13</td>
+<td>0.10</td>
+</tr>
+
+</table>
+
+# MMapGraph
+
+# Neo4J
