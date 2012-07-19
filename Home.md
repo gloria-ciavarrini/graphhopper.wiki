@@ -4,7 +4,7 @@ See the [Readme](https://github.com/karussell/GraphHopper/blob/master/README.md)
 
 ## Performance Numbers
 
-[Performance]
+[[Performance]]
 
 ## What you can do with GraphHopper ...
 
