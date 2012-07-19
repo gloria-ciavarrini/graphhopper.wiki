@@ -3,7 +3,7 @@ All queries are performed on [unterfranken](http://download.geofabrik.de/osm/eur
 <table>
 <tr>
 <th>Storage</td>
-<th>xmx</td>
+<th>-Xmx</td>
 <th>dijkstra</td>
 <th>bi. dijkstra ref</td>
 <th>astar</td>
