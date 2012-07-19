@@ -1,23 +1,23 @@
-All queries are performed on [unterfranken](http://download.geofabrik.de/osm/europe/germany/bayern/) with 300MB on a dual core laptop with linux and jdk1.7.0_03. Before measuring query time 50 warmup queries are performed. 100 routes are then randomly created. But for every storage the same random routes are choosen. Query time is in seconds.
+All queries are performed on [unterfranken](http://download.geofabrik.de/osm/europe/germany/bayern/) with 300MB on a dual core laptop with linux and 1.6.0_33 (same results for jdk1.7.0_05). Before measuring query time 50 warmup queries are performed. 100 routes are then randomly created. But for every storage the same random routes are choosen. Query time is in seconds.
 
 <table>
 <tr>
 <th>Storage</td>
 <th>dijkstra</td>
-<th>bidirectional dijkstra ref</td>
+<th>bi. dijkstra ref</td>
 <th>astar</td>
 </tr>
 <tr>
 <td>MemoryGraphSafe</td>
-<td>0.44</td>
+<td>0.45</td>
 <td>0.13</td>
 <td>0.10</td>
 </tr>
 <tr>
 <td>MMapGraph</td>
-<td>0.44</td>
-<td>0.13</td>
-<td>0.10</td>
+<td>0.51</td>
+<td>0.19</td>
+<td>0.12</td>
 </tr>
 
 </table>
