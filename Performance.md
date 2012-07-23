@@ -11,21 +11,21 @@ The mean query time is printed for some selected algorithms and is in seconds.
 <th>astar</td>
 </tr>
 <tr>
-<td>[MemoryGraphSafe](https://github.com/karussell/GraphHopper/blob/master/core/src/main/java/de/jetsli/graph/storage/MemoryGraphSafe.java)</td>
+<td><a href="https://github.com/karussell/GraphHopper/blob/master/core/src/main/java/de/jetsli/graph/storage/MemoryGraphSafe.java">MemoryGraphSafe</a></td>
 <td>300m</td>
 <td>0.45</td>
 <td>0.13</td>
 <td>0.10</td>
 </tr>
 <tr>
-<td>[MMapGraph](https://github.com/karussell/GraphHopper/blob/master/core/src/main/java/de/jetsli/graph/storage/MMapGraph.java)</td>
+<td><a href="https://github.com/karussell/GraphHopper/blob/master/core/src/main/java/de/jetsli/graph/storage/MMapGraph.java">MMapGraph</a></td>
 <td>300m</td>
 <td>0.51</td>
 <td>0.19</td>
 <td>0.12</td>
 </tr>
 <tr>
-<td>[Neo4J](https://github.com/karussell/GraphHopper/blob/master/perf-comparison/src/main/java/de/jetsli/compare/neo4j/Neo4JGraphImpl.java)</td>
+<td><a href="https://github.com/karussell/GraphHopper/blob/master/perf-comparison/src/main/java/de/jetsli/compare/neo4j/Neo4JGraphImpl.java">Neo4J</a></td>
 <td>1500m</td>
 <td>~1.6</td>
 <td>1.19</td>
