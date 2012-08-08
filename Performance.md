@@ -33,7 +33,7 @@ The mean query time is printed for some selected algorithms and is in seconds.
 </tr>
 </table>
 
-Tests are run with an old Intel Core 2 Duo CPU P8600 @ 2.40GHz. E.g. as a reference the encryption tool "john --test" gives me for "Traditional DES":
+Tests are run with an old Intel Core 2 Duo CPU P8600 @ 2.40GHz. E.g. as a reference the [encryption tool](http://en.wikipedia.org/wiki/John_the_Ripper) "john --test" gives me for "Traditional DES":
 
     Many salts:	1044K c/s real, 1050K c/s virtual
     Only one salt:	960486 c/s real, 960486 c/s virtual
