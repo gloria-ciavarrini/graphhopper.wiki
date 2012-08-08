@@ -1,4 +1,4 @@
-All queries are performed on [unterfranken](http://download.geofabrik.de/osm/europe/germany/bayern/) on a dual core laptop with linux and 1.6.0_33 (same results for jdk1.7.0_05). Before measuring query time warmup queries (50) are performed. then 100 random queries are performed, but for every storage the same.
+All queries are performed on [unterfranken](http://download.geofabrik.de/osm/europe/germany/bayern/) (=> path mean length is ~150km) with linux and 1.6.0_33 (same results for jdk1.7.0_05). Before measuring query time warmup queries (50) are performed. then 100 random queries are performed, but for every storage the same.
 
 The mean query time is printed for some selected algorithms and is in seconds.
 
