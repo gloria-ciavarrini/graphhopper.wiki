@@ -1,6 +1,6 @@
-All queries are performed on [unterfranken](http://download.geofabrik.de/osm/europe/germany/bayern/) (=> path mean length is ~150km) with linux and 1.6.0_33 (same results for jdk1.7.0_05). Before measuring query time warmup queries (50) are performed. then 100 random queries are performed, but for every storage the same.
+All queries are performed on [unterfranken](http://download.geofabrik.de/osm/europe/germany/bayern/) (=> path mean length is ~150km) with a 32bit ubuntu and 1.6.0_33 (same results for jdk1.7.0_05). Before measuring query time warmup queries (50) are performed. then 100 random queries are performed, but for every storage the same.
 
-The mean query time is printed for some selected algorithms and is in seconds.
+The mean query time is printed for some selected algorithms and is in ms.
 
 <table>
 <tr>
@@ -14,25 +14,25 @@ The mean query time is printed for some selected algorithms and is in seconds.
 <tr>
 <td><a href="https://github.com/karussell/GraphHopper/blob/master/core/src/main/java/de/jetsli/graph/storage/MemoryGraphSafe.java">MemoryGraphSafe</a></td>
 <td>300m</td>
-<td>0.45</td>
-<td>0.10</td>
-<td>0.13</td>
-<td>0.05</td>
+<td>450</td>
+<td>100</td>
+<td>130</td>
+<td>50</td>
 </tr>
 <tr>
 <td><a href="https://github.com/karussell/GraphHopper/blob/master/core/src/main/java/de/jetsli/graph/storage/MMapGraph.java">MMapGraph</a></td>
 <td>300m</td>
-<td>0.51</td>
-<td>0.12</td>
-<td>0.19</td>
+<td>510</td>
+<td>120</td>
+<td>190</td>
 <td>nyd[2]</td>
 </tr>
 <tr>
 <td><a href="https://github.com/karussell/GraphHopper/blob/master/perf-comparison/src/main/java/de/jetsli/compare/neo4j/Neo4JGraphImpl.java">Neo4J</a></td>
 <td>1500m</td>
-<td>~1.6</td>
-<td>0.73</td>
-<td>1.19</td>
+<td>~1600</td>
+<td>730</td>
+<td>1190</td>
 <td>nyd[2]</td>
 </tr>
 </table>
