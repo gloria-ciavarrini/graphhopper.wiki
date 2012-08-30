@@ -7,31 +7,38 @@ The mean query time is printed for some selected algorithms and is in seconds.
 <th>Storage</td>
 <th>-Xmx</td>
 <th>dijkstra</td>
-<th>bi. dijkstra ref</td>
 <th>astar</td>
+<th>bidijkstra</td>
+<th>bidijkstra skip**</td>
 </tr>
 <tr>
 <td><a href="https://github.com/karussell/GraphHopper/blob/master/core/src/main/java/de/jetsli/graph/storage/MemoryGraphSafe.java">MemoryGraphSafe</a></td>
 <td>300m</td>
 <td>0.45</td>
-<td>0.13</td>
 <td>0.10</td>
+<td>0.13</td>
+<td>0.05</td>
 </tr>
 <tr>
 <td><a href="https://github.com/karussell/GraphHopper/blob/master/core/src/main/java/de/jetsli/graph/storage/MMapGraph.java">MMapGraph</a></td>
 <td>300m</td>
 <td>0.51</td>
-<td>0.19</td>
 <td>0.12</td>
+<td>0.19</td>
+<td>nyd*</td>
 </tr>
 <tr>
 <td><a href="https://github.com/karussell/GraphHopper/blob/master/perf-comparison/src/main/java/de/jetsli/compare/neo4j/Neo4JGraphImpl.java">Neo4J</a></td>
 <td>1500m</td>
 <td>~1.6</td>
-<td>1.19</td>
 <td>0.73</td>
+<td>1.19</td>
+<td>nyd*</td>
 </tr>
 </table>
+
+* nyd = not yet done
+** bi dijkstra 2-skip = bidirectional dijkstra with shortcuts for every 2-degree node
 
 Tests are run with an old Intel Core 2 Duo CPU P8600 @ 2.40GHz. E.g. as a reference the [encryption tool](http://en.wikipedia.org/wiki/John_the_Ripper) "john --test" gives me for "Traditional DES":
 
