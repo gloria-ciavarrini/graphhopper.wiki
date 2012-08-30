@@ -9,7 +9,7 @@ The mean query time is printed for some selected algorithms and is in seconds.
 <th>dijkstra</td>
 <th>astar</td>
 <th>bidijkstra</td>
-<th>bidijkstra skip**</td>
+<th>bidijkstra skip[1]</td>
 </tr>
 <tr>
 <td><a href="https://github.com/karussell/GraphHopper/blob/master/core/src/main/java/de/jetsli/graph/storage/MemoryGraphSafe.java">MemoryGraphSafe</a></td>
@@ -25,7 +25,7 @@ The mean query time is printed for some selected algorithms and is in seconds.
 <td>0.51</td>
 <td>0.12</td>
 <td>0.19</td>
-<td>nyd*</td>
+<td>nyd[2]</td>
 </tr>
 <tr>
 <td><a href="https://github.com/karussell/GraphHopper/blob/master/perf-comparison/src/main/java/de/jetsli/compare/neo4j/Neo4JGraphImpl.java">Neo4J</a></td>
@@ -33,12 +33,16 @@ The mean query time is printed for some selected algorithms and is in seconds.
 <td>~1.6</td>
 <td>0.73</td>
 <td>1.19</td>
-<td>nyd*</td>
+<td>nyd[2]</td>
 </tr>
 </table>
 
-* nyd = not yet done
-** bi dijkstra 2-skip = bidirectional dijkstra with shortcuts for every 2-degree node
+<small>
+ [1] bi dijkstra skip = bidirectional dijkstra with an optimized graph (shortcuts for every 2-degree node)
+<br/>
+ [2] nyd = not yet done
+</small>
+
 
 Tests are run with an old Intel Core 2 Duo CPU P8600 @ 2.40GHz. E.g. as a reference the [encryption tool](http://en.wikipedia.org/wiki/John_the_Ripper) "john --test" gives me for "Traditional DES":
 
