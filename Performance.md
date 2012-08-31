@@ -38,7 +38,7 @@ The mean query time is printed for some selected algorithms and is in ms.
 </table>
 
 <small>
- [1] bi dijkstra skip = bidirectional dijkstra with an optimized graph. Ie. shortcuts for every 2-degree node via biDijkstra.setEdgeFilterWrapper(new EdgePrioFilter(unterfrankenGraph));
+ [1] bi dijkstra skip = bidirectional dijkstra with an optimized graph. Ie. shortcuts for every 2-degree node via biDijkstra.setEdgeFilter(new EdgePrioFilter(unterfrankenGraph));
 <br/>
  [2] nyd = not yet done
 </small>
