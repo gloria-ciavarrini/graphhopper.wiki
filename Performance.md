@@ -1,6 +1,6 @@
-All queries are performed on [unterfranken](http://download.geofabrik.de/osm/europe/germany/bayern/) (=> path mean length is ~150km) with a 32bit ubuntu and 1.6.0_33 (same results for jdk1.7.0_05). Before measuring query time 50 warmup queries are performed. Then 100 random queries are performed, but for every storage the same.
+All queries are performed on [unterfranken](http://download.geofabrik.de/osm/europe/germany/bayern/) (=> path mean length is ~150km) with a 32bit ubuntu and 1.6.0_33 (same results for jdk1.7.0_05).
 
-The mean query time is printed for some selected algorithms and is in ms.
+The mean query time is printed for some selected algorithms and is in ms. See [RoutingAlgorithmIntegrationTests.runShortestPathPerf](https://github.com/karussell/GraphHopper/blob/master/core/src/main/java/de/jetsli/graph/reader/RoutingAlgorithmIntegrationTests.java#L82) for more information.
 
 <table>
 <tr>
