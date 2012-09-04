@@ -1,33 +1,35 @@
-It is quite simple to make GraphHopper working on Android. (tested on 19th July 2012)
+It is simple to make GraphHopper working on Android. Move to the android branch and do `mvn assembly:single` on the command line.
 
-You'll need to remove all log4j artifacts in the pom.xml and add:
+Use the jar file produced under the target folder (with dependencies!) and copy it into the libs folder of your android application, hit refresh in Eclipse (or use netbeans).
 
-    <dependency>
-        <groupId>org.slf4j</groupId>
-        <artifactId>slf4j-android</artifactId>
-        <version>1.6.1-RC1</version>
-        <scope>runtime</scope>
-    </dependency>
-
-Then execute `mvn assembly:single` on the command line
-
-Use the jar file produced under the target folder (with dependencies!) and copy it into the libs folder of your android application, hit refresh in Eclipse (or use netbeans) and that's it!
+Warning: For now OSMReader does not work on Android due to the javax.xml dependencies. But you can simply create the graphhopper files on your desktop and copy them to the Android storage.
 
 Warning: the current Graph implementation loads the full graph into RAM so there is a limit of around 100m^2 (1mio nodes) in order to use less than 32MB RAM. To use bigger road networks you have to implement a disc base [Graph](https://github.com/karussell/GraphHopper/blob/master/core/src/main/java/de/jetsli/graph/storage/Graph.java) and [a memory bound a* algoritm](http://en.wikipedia.org/wiki/SMA*). Let me know if you need this!
 
 Here is an example activity I used:
+package com.example.graphhopper;
 
-    public class MainActivity extends Activity {
+import android.app.Activity;
+import android.os.Bundle;
+import android.os.Environment;
+import android.os.Handler;
+import android.view.View;
+import android.view.View.OnClickListener;
+import android.widget.Button;
+import android.widget.EditText;
+import de.jetsli.graph.routing.DijkstraBidirection;
+import de.jetsli.graph.routing.Path;
+import de.jetsli.graph.storage.Graph;
+import de.jetsli.graph.storage.Location2IDFullIndex;
+import de.jetsli.graph.storage.MemoryGraphSafe;
 
+public class MainActivity extends Activity {
 	private Handler handler = new Handler();
-	private EditText view;
 
 	@Override
 	public void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 		setContentView(R.layout.activity_main);
-
-		view = (EditText) findViewById(R.id.editText1);
 
 		Button start = (Button) findViewById(R.id.button1);
 		start.setOnClickListener(new OnClickListener() {
@@ -37,21 +39,21 @@ Here is an example activity I used:
 				new Thread() {
 					@Override
 					public void run() {
-						setMyText("start");
+						setMyText("start", R.id.editText1);
 						try {
 							Graph g = createGraph();
-							setMyText("created graph " + g.getNodes());
+							setMyText("created graph " + g.getNodes(), R.id.editText1);
 							Location2IDFullIndex locIndex = new Location2IDFullIndex(g);
-							int fromId = locIndex.findID(49.484186, 8.974228);
-							int toId = locIndex.findID(50.541363, 10.880356);
-							setMyText("found ids:" + fromId + "," + toId);
+							int fromId = locIndex.findID(43.727687, 7.418737);
+							int toId = locIndex.findID(43.74958, 7.436566);
+							setMyText("found ids:" + fromId + "," + toId, R.id.editText1);
 							fromId = 1;
 							toId = 12;
-							Path p = new DijkstraBidirection(g).calcShortestPath(fromId,
-									toId);
+							Path p = new DijkstraBidirection(g).calcPath(fromId, toId);
 							setMyText("found path:" + p.distance() + ", locations:"
-									+ p.locations());
+									+ p.locations(), R.id.editText1);
 						} catch (Exception ex) {
+							throw new RuntimeException(ex);
 						}
 					}
 				}.start();
@@ -59,33 +61,20 @@ Here is an example activity I used:
 		});
 	}
 
-	public void setMyText(final String text) {
+	public void setMyText(final String text, int editTextId) {
+		final EditText et = (EditText) findViewById(editTextId);
 		handler.post(new Runnable() {
 
 			@Override
 			public void run() {
-				view.setText(text);
+				et.setText(et.getText() + "\n" + text);
 			}
 		});
 	}
 
 	private Graph createGraph() {
-		// Graph g = OSMReader.osm2Graph(new CmdArgs());
-		MemoryGraphSafe g = new MemoryGraphSafe(100);
-		g.edge(1, 2, 1, true);
-		g.edge(1, 4, 1, false);
-		g.edge(1, 8, 1, true);
-		g.edge(2, 4, 1, true);
-		g.edge(8, 4, 1, false);
-		g.edge(8, 11, 1, true);
-		g.edge(12, 11, 1, true);
-		g.edge(9, 12, 1, false);
-		return g;
+		return new MemoryGraphSafe(Environment.getExternalStorageDirectory()
+				.getAbsolutePath()
+				+ "/maps/graph-monaco", 10);
 	}
-
-	@Override
-	public boolean onCreateOptionsMenu(Menu menu) {
-		getMenuInflater().inflate(R.menu.activity_main, menu);
-		return true;
-	}
-    }
+}
