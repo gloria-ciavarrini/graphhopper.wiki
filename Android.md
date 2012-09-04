@@ -1,6 +1,6 @@
 It is quite simple to make GraphHopper working on Android. (tested on 19th July 2012)
 
-You just need to replace the artifact slf4j-simple in the pom.xml with:
+You'll need to remove all log4j artifacts in the pom.xml and add:
 
     <dependency>
         <groupId>org.slf4j</groupId>
