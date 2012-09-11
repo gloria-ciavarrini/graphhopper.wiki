@@ -1,4 +1,4 @@
-It is simple to make GraphHopper working on Android. Move to the android branch and do `mvn assembly:single` on the command line.
+It is simple to make GraphHopper working on Android. Move to the android branch and do `mvn -DskipTests=true clean install assembly:single` on the command line.
 
 Use the jar file produced under the target folder (with dependencies!) and copy it into the libs folder of your android application, hit refresh in Eclipse (or use netbeans). As starting point you could use [this example](https://github.com/karussell/GraphHopper/tree/android/android-example).
 
