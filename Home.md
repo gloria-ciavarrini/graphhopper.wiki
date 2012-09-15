@@ -1,6 +1,6 @@
 ## Build & Compile
 
-See the [Readme](https://github.com/karussell/GraphHopper/blob/master/README.md)
+See the [Readme](https://github.com/graphhopper/graphhopper/blob/master/README.md)
 
 ## Performance Numbers
 
