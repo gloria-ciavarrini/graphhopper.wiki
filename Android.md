@@ -1,4 +1,4 @@
-## Example
+## Set-up
 As starting point you can use [this example](https://github.com/graphhopper/graphhopper-android) which comes with a prebuilt graphhopper.jar.
 
 To create the included jar from the graphhopper sources you have to call `mvn -DskipTests=true clean install assembly:single` on the command line - use the graphhopper-[version]-android.jar!
