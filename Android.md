@@ -3,7 +3,7 @@ As starting point you can use [this example](https://github.com/graphhopper/grap
 
 To create the included jar from the graphhopper sources you have to call `mvn -DskipTests=true clean install assembly:single` on the command line - use the graphhopper-[version]-android.jar!
 
-Hint from a user: To deploy the generated jar onto your remote maven repository specify the repository in the pom and call `mvn package deploy`
+Hint from a user: To deploy the generated jar onto your remote maven repository [specify the repository](http://maven.apache.org/plugins/maven-deploy-plugin/examples/deploy-ssh-external.html) in the pom and call `mvn package deploy`
 
 ## Limitations
 
