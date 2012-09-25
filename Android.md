@@ -12,5 +12,5 @@ To create the included jar from the graphhopper sources you have to call `mvn -D
 
 ## Example
 
-Areas as large as Berlin (and even whole Bavaria) already work:
+Areas as large as Berlin already work:
 ![simple routing](http://karussell.files.wordpress.com/2012/09/graphhopper-android.png)
