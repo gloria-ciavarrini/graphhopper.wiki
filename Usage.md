@@ -9,7 +9,7 @@ The following command will make a part of Germany routable:
 When executing the command again, then the existing graphhopper road-files and jars will be used. So, the UI should pop up fast (~2 seconds).
 After the UI popped up you can drag to move the map or scroll to zoom like in ordinary maps apps.
 Click once to select a departure and another click to select the destination.
-Then a route should pop up like in this SHINY ;) image ![from twitter](http://karussell.files.wordpress.com/2012/06/graphhopper.png)
+Then a route should pop up like in this SHINY ;) image ![from karussell](http://karussell.files.wordpress.com/2012/06/graphhopper.png)
 
 [Performance comparison table](https://github.com/graphhopper/graphhopper/wiki/Performance/) of different algorithms. And visualization of
  * [a bidirectional Dijkstra](http://karussell.files.wordpress.com/2012/06/bidijkstra.gif)
