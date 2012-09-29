@@ -1,46 +1,46 @@
 All queries are performed on [unterfranken](http://download.geofabrik.de/osm/europe/germany/bayern/) (=> path mean length is ~150km) with a 32bit ubuntu and 1.6.0_33 (same results for jdk1.7.0_05).
 
-The mean query time is printed for some selected algorithms and is in ms. See [RoutingAlgorithmIntegrationTests.runShortestPathPerf](https://github.com/karussell/GraphHopper/blob/master/core/src/main/java/de/jetsli/graph/reader/RoutingAlgorithmIntegrationTests.java#L82) for more information.
+The mean query time is printed for some selected algorithms and is in ms. See [RoutingAlgorithmIntegrationTests.runShortestPathPerf](https://github.com/graphhopper/graphhopper/blob/master/src/main/java/de/jetsli/graph/routing/util/RoutingAlgorithmIntegrationTests.java#L117) for more information.
 
 <table>
 <tr>
 <th>Storage</td>
 <th>-Xmx</td>
-<th>dijkstra</td>
-<th>astar</td>
-<th>bidijkstra</td>
-<th>bidijkstra skip[1]</td>
+<th>Dijkstra</td>
+<th>A*</td>
+<th>bi-Dijkstra</td>
+<th>bi-Dijkstra[1]</td>
+<th>bi-A*</td>
+<th>bi-A*[1]</td>
 </tr>
 <tr>
-<td><a href="https://github.com/karussell/GraphHopper/blob/master/core/src/main/java/de/jetsli/graph/storage/MemoryGraphSafe.java">MemoryGraphSafe</a></td>
+<td><a href="https://github.com/graphhopper/graphhopper/blob/master/src/main/java/de/jetsli/graph/storage/GraphStorage.java">GraphStorage[2]</a></td>
 <td>300m</td>
-<td>450</td>
+<td>410</td>
 <td>100</td>
-<td>130</td>
-<td>50</td>
+<td>160</td>
+<td>56</td>
+<td>46</td>
+<td>15</td>
 </tr>
-<tr>
-<td><a href="https://github.com/karussell/GraphHopper/blob/master/core/src/main/java/de/jetsli/graph/storage/MMapGraph.java">MMapGraph</a></td>
-<td>300m</td>
-<td>510</td>
-<td>120</td>
-<td>190</td>
-<td>nyd[2]</td>
-</tr>
-<tr>
-<td><a href="https://github.com/karussell/GraphHopper/blob/master/perf-comparison/src/main/java/de/jetsli/compare/neo4j/Neo4JGraphImpl.java">Neo4J</a></td>
+<td><a href="https://github.com/graphhopper/graphhopper-experiments/blob/master/src/main/java/de/jetsli/compare/neo4j/Neo4JGraphImpl.java">Neo4J</a></td>
 <td>1500m</td>
 <td>~1600</td>
 <td>730</td>
 <td>1190</td>
-<td>nyd[2]</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
 </tr>
 </table>
 
 <small>
- [1] bi dijkstra skip = bidirectional dijkstra with an optimized graph. Ie. shortcuts for every 2-degree node via biDijkstra.setEdgeFilter(new EdgePrioFilter(unterfrankenGraph));
+ [1] skip means a bidirectional algorithm on an optimized graph where every 2-degree node is avoided
 <br/>
- [2] nyd = not yet done
+ [2]
+ RAMDirectory is used
+<br/>
+ Paths from bidirectional A* are not always optimal. See code.
 </small>
 
 
