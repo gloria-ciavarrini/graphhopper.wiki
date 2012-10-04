@@ -1,6 +1,6 @@
 All queries are performed on [unterfranken](http://download.geofabrik.de/osm/europe/germany/bayern/) (=> path mean length is ~150km) with a 32bit ubuntu and 1.6.0_33 (same results for jdk1.7.0_05).
 
-The mean query time is printed for some selected algorithms and is in ms. See [RoutingAlgorithmIntegrationTests.runShortestPathPerf](https://github.com/graphhopper/graphhopper/blob/master/src/main/java/de/jetsli/graph/routing/util/RoutingAlgorithmIntegrationTests.java#L117) for more information.
+The mean query time is printed for some selected algorithms and is in ms. See [RoutingAlgorithmIntegrationTests.runShortestPathPerf](https://github.com/graphhopper/graphhopper/blob/master/src/main/java/com/graphhopper/routing/util/RoutingAlgorithmIntegrationTests.java#L117) for more information.
 
 <table>
 <tr>
@@ -14,7 +14,7 @@ The mean query time is printed for some selected algorithms and is in ms. See [R
 <th>bi-A*[1]</td>
 </tr>
 <tr>
-<td><a href="https://github.com/graphhopper/graphhopper/blob/master/src/main/java/de/jetsli/graph/storage/GraphStorage.java">GraphStorage[2]</a></td>
+<td><a href="https://github.com/graphhopper/graphhopper/blob/master/src/main/java/com/graphhopper/storage/GraphStorage.java">GraphStorage[2]</a></td>
 <td>300m</td>
 <td>410</td>
 <td>100</td>
@@ -23,7 +23,7 @@ The mean query time is printed for some selected algorithms and is in ms. See [R
 <td>46</td>
 <td>15</td>
 </tr>
-<td><a href="https://github.com/graphhopper/graphhopper-experiments/blob/master/src/main/java/de/jetsli/compare/neo4j/Neo4JGraphImpl.java">Neo4J</a></td>
+<td><a href="https://github.com/graphhopper/graphhopper-experiments/blob/master/src/main/java/com/graphhopper/compare/neo4j/Neo4JGraphImpl.java">Neo4J</a></td>
 <td>1500m</td>
 <td>~1600</td>
 <td>730</td>
