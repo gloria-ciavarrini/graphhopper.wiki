@@ -8,7 +8,7 @@ All spatial indices are using [spatial keys](http://karussell.wordpress.com/2012
 
 ### Shortest Path
 
-There are several shortest path implementations [available](https://github.com/graphhopper/tree/master/src/main/java/com/graphhopper/routing)
+There are several shortest path implementations [available](https://github.com/graphhopper/graphhopper/tree/master/src/main/java/com/graphhopper/routing)
 
 ### Integration
 
