@@ -10,6 +10,7 @@ The mean query time is printed for some selected algorithms and is in ms. See [R
 <th>A*</td>
 <th>bi-Dijkstra</td>
 <th>bi-Dijkstra[1]</td>
+<th>bi-Dijkstra[3]</td>
 <th>bi-A*</td>
 <th>bi-A*[1]</td>
 </tr>
@@ -20,6 +21,7 @@ The mean query time is printed for some selected algorithms and is in ms. See [R
 <td>100</td>
 <td>160</td>
 <td>56</td>
+<td>12</td>
 <td>46</td>
 <td>15</td>
 </tr>
@@ -31,14 +33,17 @@ The mean query time is printed for some selected algorithms and is in ms. See [R
 <td>-</td>
 <td>-</td>
 <td>-</td>
+<td>-</td>
 </tr>
 </table>
 
 <small>
- [1] skip means a bidirectional algorithm on an optimized graph where every 2-degree node is avoided
+ [1] a bidirectional algorithm on an optimized graph where every 2-degree node is avoided
 <br/>
  [2]
  RAMDirectory is used
+<br/>
+ [3] contraction hierarchy
 <br/>
  Paths from bidirectional A* are not always optimal. See code.
 </small>
