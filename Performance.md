@@ -11,8 +11,8 @@ The mean query time is printed for some selected algorithms and is in ms. See [R
 <th>bi-Dijkstra</td>
 <th>bi-Dijkstra[1]</td>
 <th>bi-Dijkstra[3]</td>
-<th>bi-A*</td>
-<th>bi-A*[1]</td>
+<th>bi-A*[4]</td>
+<th>bi-A*[1][4]</td>
 </tr>
 <tr>
 <td><a href="https://github.com/graphhopper/graphhopper/blob/master/src/main/java/com/graphhopper/storage/GraphStorage.java">GraphStorage[2]</a></td>
@@ -45,7 +45,7 @@ The mean query time is printed for some selected algorithms and is in ms. See [R
 <br/>
  [3] contraction hierarchy
 <br/>
- Paths from bidirectional A* are not always optimal. See code.
+ [4] paths from bidirectional A* are not always optimal. See code.
 </small>
 
 
