@@ -17,7 +17,7 @@ The mean query time is printed for some selected algorithms and is in ms. See [R
 <tr>
 <td><a href="https://github.com/graphhopper/graphhopper/blob/master/src/main/java/com/graphhopper/storage/GraphStorage.java">GraphStorage[2]</a></td>
 <td>300m</td>
-<td>250</td>
+<td>270</td>
 <td>110</td>
 <td>190</td>
 <td>67</td>
