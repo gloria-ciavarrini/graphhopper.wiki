@@ -17,13 +17,13 @@ The mean query time is printed for some selected algorithms and is in ms. See [R
 <tr>
 <td><a href="https://github.com/graphhopper/graphhopper/blob/master/src/main/java/com/graphhopper/storage/GraphStorage.java">GraphStorage[2]</a></td>
 <td>300m</td>
-<td>410</td>
-<td>100</td>
-<td>160</td>
-<td>56</td>
-<td>12</td>
-<td>46</td>
-<td>15</td>
+<td>290</td>
+<td>110</td>
+<td>190</td>
+<td>67</td>
+<td>3</td>
+<td>85</td>
+<td>27</td>
 </tr>
 <td><a href="https://github.com/graphhopper/graphhopper-experiments/blob/master/src/main/java/com/graphhopper/compare/neo4j/Neo4JGraphImpl.java">Neo4J</a></td>
 <td>1500m</td>
