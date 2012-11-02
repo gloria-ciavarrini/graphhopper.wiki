@@ -1,6 +1,6 @@
-All queries are performed on [unterfranken](http://download.geofabrik.de/osm/europe/germany/bayern/) (=> path mean length is ~150km) with a 32bit ubuntu and 1.6.0_33 (same results for jdk1.7.0_05).
+All queries are performed on [unterfranken](http://download.geofabrik.de/osm/europe/germany/bayern/) with a 32bit ubuntu and 1.6.0_33. similar results for jdk1.7.0_05. The path length is ~150km on average.
 
-The mean query time is printed for some selected algorithms and is in ms. See [RoutingAlgorithmIntegrationTests.runShortestPathPerf](https://github.com/graphhopper/graphhopper/blob/master/src/main/java/com/graphhopper/routing/util/RoutingAlgorithmIntegrationTests.java#L117) for more information.
+The average query time is printed for some selected algorithms and is in ms. See [RoutingAlgorithmIntegrationTests.runShortestPathPerf](https://github.com/graphhopper/graphhopper/blob/master/src/main/java/com/graphhopper/routing/util/RoutingAlgorithmSpecialAreaTests.java#L116) for more information.
 
 <table>
 <tr>
