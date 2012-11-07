@@ -10,31 +10,33 @@ To get a better understanding also take a look in the source code, especially in
 
 In the routing package you'll find all kind of shortest path algorithms like Dijkstra or A* etc. For those algorithms you need a graph.
 
+At the moment every algorithm needs a kind of path extraction: from the shortest path tree one needs to determine the actual route, including the distance, time and exact latitude,longitude for every point. For bidirectional algorithms this is a bit more complicated and done in PathBidirRef. For _Contraction Hierarchies_ one needs to additionally find the shortcutted node/edge and process this recursivly - this is done in Path4CH.
+
 ### 2. The Graph
 
 To process algorihtms you need a Graph. At the moment there is one implementation GraphStorage which can be used: 
   * in-memory with a safe option (RAMDataAccess) and 
   * a memory mapped (MMapDataAccess).
 
-In the subproject _graphhopper-experiments_ there are (very limited) neo4j and tinkerpop implementations.
+The neo4j and tinkerpop implementations in _graphhopper-experiments_ are highly experimental und not supported/recommended.
 
-For some algorithms there are special implementations. E.g. there is a LevelGraphStorage which is a Graph with the possibility to store shortcut edges and a level for every node. This special storage is necessary for _Contraction Hierarchies_. For this the graph needs also some preprocessing (which can take several hours for bigger areas) which is done in the OSMReader when configured or via API in PrepareContractionHierarchies. In order to use the shortcuts and get the benefits of the optimized graph you must use the algorithm returned from the preparation class via createAlgo().
+For some algorithms there are special implementations of the Graph. E.g. there is a LevelGraphStorage which is a Graph with the possibility to store shortcut edges and a level for every node. This special storage is necessary for _Contraction Hierarchies_. For this the graph needs also some preprocessing (which can take several hours for bigger areas) which is done in the OSMReader when configured (levelgraph=true and e.g. chShortcuts=fastest) or via API in PrepareContractionHierarchies. In order to use the shortcuts and get the benefits of the optimized graph you must use the algorithm returned from createAlgo() in the preparation class.
 
-At the moment every algorithm needs a kind of path extraction: from the shortest path tree one needs to determine the actual route, including the distance, time and exact latitude,longitude for every point. For bidirectional algorithms this is a bit more complicated and done in PathBidirRef. For Contraction Hierarchies one needs to additionally find the shortcutted node/edge and process this recursivly - this is done in Path4CH.
+A subclass of GraphStorage cannot read normal GraphStorage files and vice versa. Also if GraphHopper version make major steps the storage files are not interchangable. Both is ensured via a version stamp in the file.
 
 ### 3. Data Import
 
-The default import is done via OSMReader which imports OpenStreetMap data. You can configure it via API or use the run.sh script which utilizes the config.properties. You'll have to make sure that you allocate enough memory for your graph. The import process shouldn't take that long. Eg. complete germany takes about 20 minutes.
+The default import is done via OSMReader which imports OpenStreetMap data. You can configure it via API or use the run.sh script which utilizes the config.properties. You'll have to make sure that you allocate enough memory for your specific graph. The import process shouldn't take that long. E.g. complete germany with 30mio edges and 30mio nodes takes about 20 minutes on my oldish laptop. If you have more memory you can even avoid the double read and it'll take only 10minutes, so 1mio data entries in 10seconds.
 
 ## Your Application
 
-In order to integrate GraphHopper into your application you will need to query the graph by lat,lon. This is not included in the Graph interface. You'll need an Location2IDIndex. The data for the index should be placed in the same directory of the graph.
+In order to integrate GraphHopper into your application you will need to query the graph by a geo point (latitude,longitude). You'll need an implementation of Location2IDIndex. This is not included in the Graph interface to keep it clean but also because a new graph implementation can use an existing Location2ID index implementation. Though the data for the index is normally placed in the same directory of the graph.
 
-If you develop an Android application have a look into graphhopper-android, if you develop a web application there is graphhopper-web. 
+If you develop an **Android** application have a look into graphhopper-android. For smallish graph (e.g. size of Berlin) use a RAMDataAccess driven GraphStorage (loads all into memory). For larger ones use the ContractionHierarchies preparation class and MMapDataAccess to avoid OutOfMemoryErrors. 
 
-graphhopper-web is optimized in order 
- * to return as less as possible data (a JavaScript ArrayBuffer, gzipped)
- * Cross Site Scripting enabled on the server site and client site (jQuery)
- * async via jquery deferred
+If you develop a **web** application there is graphhopper-web. The simple API (json,jsonp,binary) in graphhopper-web is optimized regarding several aspects:
+ * It tries to return a smallish data set (a JavaScript ArrayBuffer, gzip filter)
+ * It enables cross-site scripting on the server- and client-site (jQuery, header setting)
+ * It utilizes the new jquery deferred to chain ajax requests and avoids browser UI blocking.
 
 Also have a look into the utilization of the GeoCoder called Nominatim.
