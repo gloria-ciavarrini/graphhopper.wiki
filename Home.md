@@ -1,5 +1,6 @@
  * [Introduction](https://github.com/graphhopper/graphhopper/blob/master/README.md)
  * [[Usage]]
+ * [[Developer]]
  * [[Performance]]
  * [[Why GraphHopper]]?
  * GraphHopper on [[Android]]
