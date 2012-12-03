@@ -1,3 +1,9 @@
+### Shortest Path
+
+The main purpose of GraphHopper are its shortest path implementations [available](https://github.com/graphhopper/graphhopper/tree/master/src/main/java/com/graphhopper/routing) when combined with OpenStreetMap or indoor data you could create fast shortest path real world applications.
+
+Also a contraction hierarchy implementation with extreme speed-up is [implemented](https://github.com/graphhopper/graphhopper/tree/master/src/main/java/com/graphhopper/routing/ch).
+
 ### Spatial Index
 
 All spatial indices are using [spatial keys](http://karussell.wordpress.com/2012/05/23/spatial-keys-memory-efficient-geohashes/) to make them more memory efficient.
@@ -5,12 +11,6 @@ All spatial indices are using [spatial keys](http://karussell.wordpress.com/2012
 * In-memory, simple [quadtree](https://github.com/graphhopper/graphhopper/blob/master/src/main/java/com/graphhopper/trees/QuadTreeSimple.java) - read [this blog post](http://karussell.wordpress.com/2012/05/29/tricks-to-speed-up-neighbor-searches-of-quadtrees-geo-spatial-java/) to see how this can be made even faster!
 * Very lightweight [spatial index](https://github.com/graphhopper/graphhopper/blob/master/src/main/java/com/graphhopper/storage/Location2IDIndex.java). This can be only used in combination with a Graph! E.g. you can have an index with under 30MB for dozens of millions of nodes in an already existing Graph implementation.
 * A `Map<Coordinate,Long>` via on-disc or in-memory [SpatialHashtable](https://github.com/graphhopper/graphhopper-experiments/blob/master/src/main/java/com/graphhopper/compare/misc/SpatialHashtable.java). You can read [this blog post](http://karussell.wordpress.com/2012/06/17/failed-experiment-memory-efficient-spatial-hashtable/) to get more information about it.
-
-### Shortest Path
-
-There are several shortest path implementations [available](https://github.com/graphhopper/graphhopper/tree/master/src/main/java/com/graphhopper/routing)
-
-Also a contraction hierarchy implementation with extreme speed-up is [implemented](https://github.com/graphhopper/graphhopper/tree/master/src/main/java/com/graphhopper/routing/ch).
 
 ### Integration
 
