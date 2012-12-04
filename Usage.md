@@ -4,7 +4,7 @@ The following command will make a part of Germany routable:
 
   1. it downloads 40MB, unzips it to 450MB and creates road-files for graphhopper in unterfranken-gh (40MB)
   2. it builds the graphhopper jars
-  3. and runs some shortest path queries on it
+  3. if you leave the 'ui' away and specify osmreader.runshortestpath=true in the config.properties it'll run some shortest path queries on it
 
 When executing the command again, then the existing graphhopper road-files and jars will be used. So, the UI should pop up fast (~2 seconds).
 After the UI popped up you can drag to move the map or scroll to zoom like in ordinary maps apps.
