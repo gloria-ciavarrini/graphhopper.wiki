@@ -1,6 +1,6 @@
 The following command will make a part of Germany routable:
 
-> ./run.sh unterfranken.osm
+> ./run.sh unterfranken.osm ui
 
   1. it downloads 40MB, unzips it to 450MB and creates road-files for graphhopper in unterfranken-gh (40MB)
   2. it builds the graphhopper jars
