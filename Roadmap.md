@@ -4,7 +4,7 @@ Nevertheless I will move the project along this road:
 
  * more compact graph
  * route instructions
- * Implement OSM import for bike/foot (should be easy)
+ * Implement OSM import for bike/foot
  * full example of routing android (query by name not only by lat,lon)
  * make routing correct (turn restrictions!)
  * public transit: Time dependent graphs + algorithms and possibility to import GTFS
