@@ -18,7 +18,11 @@ To process algorihtms you need a Graph. At the moment there is one implementatio
   * in-memory with a safe option (RAMDataAccess) and 
   * a memory mapped (MMapDataAccess).
 
-The neo4j and tinkerpop implementations in _graphhopper-experiments_ are highly experimental und not supported/recommended.
+The data layout is the following:
+
+![storage layout](http://karussell.files.wordpress.com/2012/12/storage-layout.png)
+
+The neo4j and tinkerpop implementations in _graphhopper-experiments_ are highly experimental und no longer supported/recommended.
 
 For some algorithms there are special implementations of the Graph. E.g. there is a LevelGraphStorage which is a Graph with the possibility to store shortcut edges and a level for every node. This special storage is necessary for _Contraction Hierarchies_. For this the graph needs also some preprocessing (which can take several hours for bigger areas) which is done in the OSMReader when configured (levelgraph=true and e.g. chShortcuts=fastest) or via API in PrepareContractionHierarchies. In order to use the shortcuts and get the benefits of the optimized graph you must use the algorithm returned from createAlgo() in the preparation class.
 
