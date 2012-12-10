@@ -34,7 +34,28 @@ The default import is done via OSMReader which imports OpenStreetMap data. You c
 
 ## Your Application
 
-In order to integrate GraphHopper into your application you will need to query the graph by a geo point (latitude,longitude). You'll need an implementation of Location2IDIndex. This is not included in the Graph interface to keep it clean but also because a new graph implementation can use an existing Location2ID index implementation. Though the data for the index is normally placed in the same directory of the graph.
+In order to integrate GraphHopper into your application you will need to query the graph by a geo point (latitude,longitude). You'll need an implementation of Location2IDIndex. To make all things very easy for you just take the following snippet (or the code behind it):
+
+<pre>
+ // Initialization for the API to be used on a desktop or server pc
+ GraphHopperAPI gh = new GraphHopper().setInMemory(true, true);
+ gh.load("graph-hopper-folder");
+
+ // Offline API on Android
+ GraphHopperAPI gh = new GraphHopper().memoryMapped();
+ gh.load("graph-hopper-folder");
+
+ // Online: use your hosted graphhopper web service
+ GraphHopperAPI gh = new GraphHopper();
+ gh.load("http://your-graphhopper-service.com/api");
+
+ gh.algorithm("astar");
+ PathHelper ph = gh.route(new GeoPoint(fromLat, fromLon), new GeoPoint(toLat, toLon));
+ print(ph.distance() + " " + ph.time());
+ for(GeoPoint point : ph.points()) {
+    add(point.lat, point.lon);
+ }
+</pre>
 
 If you develop an **Android** application have a look into graphhopper-android. For smallish graph (e.g. size of Berlin) use a RAMDataAccess driven GraphStorage (loads all into memory). For larger ones use the ContractionHierarchies preparation class and MMapDataAccess to avoid OutOfMemoryErrors. 
 
