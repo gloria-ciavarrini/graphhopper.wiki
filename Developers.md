@@ -38,11 +38,11 @@ In order to integrate GraphHopper into your application you will need to query t
 
 <pre>
  // Initialization for the API to be used on a desktop or server pc
- GraphHopperAPI gh = new GraphHopper().setInMemory(true, true);
+ GraphHopperAPI gh = new GraphHopper().forServer();
  gh.load("graph-hopper-folder");
 
  // Offline API on Android
- GraphHopperAPI gh = new GraphHopper().memoryMapped();
+ GraphHopperAPI gh = new GraphHopper().forAndroid();
  gh.load("graph-hopper-folder");
 
  // Online: use your hosted graphhopper web service
