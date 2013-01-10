@@ -2,6 +2,34 @@
 
 Nothing complex. Just enable maven in your IDE or use NetBeans. Then do "git clone https://github.com/graphhopper/graphhopper.git"
 
+Usage
+---------------
+
+For the purpose see the [readme](https://github.com/graphhopper/graphhopper/blob/master/README.md)
+
+```java
+ // Initialization for the API to be used on a desktop or server pc
+ GraphHopperAPI gh = new GraphHopper().forServer();
+ gh.load("graph-hopper-folder");
+
+ // Offline API on Android
+ GraphHopperAPI gh = new GraphHopper().forAndroid();
+ gh.load("graph-hopper-folder");
+
+ // Online: easily connect to your own hosted graphhopper web service
+ GraphHopperAPI gh = new GraphHopper();
+ gh.load("http://your-graphhopper-service.com/api");
+
+ 
+ GHRequest request = new GHRequest(new GeoPoint(fromLat, fromLon), new GeoPoint(toLat, toLon));
+ request.algorithm("astar");
+ GHResponse response = gh.route(request);
+ print(response.distance() + " " + response.time());
+ for(GHPoint point : response.points()) {
+    add(point.lat, point.lon);
+ }
+```
+
 ## Overview
 
 To get a better understanding also take a look in the source code, especially in the unit tests! There are mainly three parts:
