@@ -5,7 +5,7 @@ Nothing complex. Just enable maven in your IDE or use NetBeans. Then do "git clo
 Usage
 ---------------
 
-For the purpose see the [readme](https://github.com/graphhopper/graphhopper/blob/master/README.md)
+For the purpose see the [readme](https://github.com/graphhopper/graphhopper/blob/master/README.md). If you want to use it on android check out the [example project](https://github.com/graphhopper/graphhopper-android/).
 
 ```java
  // Initialization for the API to be used on a desktop or server pc
