@@ -1,11 +1,35 @@
-## Installation
+## Try out
 
-Nothing complex. Just enable maven in your IDE or use NetBeans. Then do "git clone https://github.com/graphhopper/graphhopper.git"
+Try out GraphHopper with the following command which will make Unterfranken (part of Germany) routable:
 
-Usage
----------------
+> ./run.sh unterfranken.osm ui
 
-For the purpose see the [readme](https://github.com/graphhopper/graphhopper/blob/master/README.md). If you want to use it on android check out the [example project](https://github.com/graphhopper/graphhopper-android/).
+  1. it downloads 40MB, unzips it to 450MB and creates road-files for graphhopper in unterfranken-gh (40MB)
+  2. it builds the graphhopper jars
+  3. if you leave the 'ui' away and specify osmreader.runshortestpath=true in the config.properties it'll run some shortest path queries on it
+
+When executing the command again, then the existing graphhopper road-files and jars will be used. So, the UI should pop up fast (~2 seconds).
+After the UI popped up you can drag to move the map or scroll to zoom like in ordinary maps apps.
+Click once to select a departure and another click to select the destination.
+Then a route should pop up like in this shiny [image](http://karussell.files.wordpress.com/2012/06/graphhopper.png). Some more visualization of
+ * [a bidirectional Dijkstra](http://karussell.files.wordpress.com/2012/06/bidijkstra.gif)
+ * [A*](http://karussell.files.wordpress.com/2012/07/astar.gif)
+
+If you want to import full Germany do:
+
+> ./run.sh germany.osm ui
+
+For Germany it takes approx 25 minutes for the import and roughly 1 minute for the MiniUI to pop up.
+
+This rough user interface is only meant for debugging purposes!
+
+## Start Development
+
+ * Run ```git clone https://github.com/graphhopper/graphhopper.git```
+ * Download [maven](http://maven.apache.org/download.cgi) 
+ * Open the project with NetBeans or enable Maven in your IDE
+
+Use one of the following snippets to start development with GraphHopper 
 
 ```java
  // Initialization for the API to be used on a desktop or server pc
@@ -30,7 +54,25 @@ For the purpose see the [readme](https://github.com/graphhopper/graphhopper/blob
  }
 ```
 
-## Overview
+### Create your UI
+
+ * For an example of how to use graphhopper in a web application see the [graphhopper-web](https://github.com/graphhopper/graphhopper-web)
+ * For an Android example see [graphhopper-android](https://github.com/graphhopper/graphhopper-android/)
+ * You can use graphhopper on the Desktop with the help of the yet outdated [mapsforge swing library] http://osm4j.svn.sourceforge.net/viewvc/osm4j/trunk/lib/
+
+### Notes
+
+In order to integrate GraphHopper into your application you could use some lower level classes to get more power out of it. E.g. query the graph by a geo point (latitude,longitude) - for that you get one of the implementations of Location2IDIndex. Then use that point to query a RoutingAlgorithm implementation.
+
+If you develop for Android have a look into graphhopper-android. For smallish graph (e.g. size of Berlin) use a RAMDataAccess driven GraphStorage (loads all into memory). For larger ones use the ContractionHierarchies preparation class and MMapDataAccess to avoid OutOfMemoryErrors. 
+
+If you develop a web application there is graphhopper-web. The simple API (json,jsonp,binary) in graphhopper-web is optimized regarding several aspects:
+ * It tries to return a smallish data set (a JavaScript ArrayBuffer, gzip filter)
+ * It enables cross-site scripting on the server- and client-site (jQuery, header setting)
+ * It utilizes the new jquery deferred to chain ajax requests and avoids browser UI blocking.
+ * To make things simple it uses the GeoCoder called Nominatim to get the name for a latitude+longitude point or vice versa.
+
+## Technical Overview
 
 To get a better understanding also take a look in the source code, especially in the unit tests! There are mainly three parts:
 
@@ -60,15 +102,11 @@ A subclass of GraphStorage cannot read normal GraphStorage files and vice versa.
 
 The default import is done via OSMReader which imports OpenStreetMap data. You can configure it via API or use the run.sh script which utilizes the config.properties. You'll have to make sure that you allocate enough memory for your specific graph. The import process shouldn't take that long. E.g. complete germany with 30mio edges and 30mio nodes takes about 20 minutes on my oldish laptop. If you have more memory you can even avoid the double read and it'll take only 10minutes, so 1mio data entries in 10seconds.
 
-## Your Application
-
-In order to integrate GraphHopper into your application you will need to query the graph by a geo point (latitude,longitude). You'll need an implementation of Location2IDIndex. To make all things very easy for you just take the snippet in the [Readme](https://github.com/graphhopper/graphhopper/blob/master/README.md).
-
-If you develop an **Android** application have a look into graphhopper-android. For smallish graph (e.g. size of Berlin) use a RAMDataAccess driven GraphStorage (loads all into memory). For larger ones use the ContractionHierarchies preparation class and MMapDataAccess to avoid OutOfMemoryErrors. 
-
-If you develop a **web** application there is graphhopper-web. The simple API (json,jsonp,binary) in graphhopper-web is optimized regarding several aspects:
- * It tries to return a smallish data set (a JavaScript ArrayBuffer, gzip filter)
- * It enables cross-site scripting on the server- and client-site (jQuery, header setting)
- * It utilizes the new jquery deferred to chain ajax requests and avoids browser UI blocking.
-
-Also have a look into the utilization of the GeoCoder called Nominatim.
+Further Links
+---------------
+ * [Faster Dijkstra](http://karussell.wordpress.com/2012/12/03/make-your-dijkstra-faster/)
+ * [Simple Routing - full Germany](http://karussell.wordpress.com/2012/07/16/running-shortest-path-algorithms-on-the-german-road-network-within-a-1-5gb-jvm/)
+ * [Spatial Key](http://karussell.wordpress.com/2012/05/23/spatial-keys-memory-efficient-geohashes/)
+ * [Speed up your Quad-tree](http://karussell.wordpress.com/2012/05/29/tricks-to-speed-up-neighbor-searches-of-quadtrees-geo-spatial-java/)
+ * [Spatial Hashtable](http://karussell.wordpress.com/2012/06/17/failed-experiment-memory-efficient-spatial-hashtable/)
+ * [Author@Twitter](https://twitter.com/timetabling)
