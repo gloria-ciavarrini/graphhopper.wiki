@@ -4,6 +4,8 @@ The main purpose of GraphHopper are its shortest path implementations [available
 
 Also a contraction hierarchy implementation with extreme speed-up is [implemented](https://github.com/graphhopper/graphhopper/tree/master/src/main/java/com/graphhopper/routing/ch).
 
+For more details have a look into the [[Developers]] section!
+
 ### Spatial Index
 
 All spatial indices are using [spatial keys](http://karussell.wordpress.com/2012/05/23/spatial-keys-memory-efficient-geohashes/) to make them more memory efficient.
