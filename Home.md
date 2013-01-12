@@ -1,5 +1,4 @@
  * [Introduction](https://github.com/graphhopper/graphhopper/blob/master/README.md)
- * [[Usage]]
  * [[Developers]]
  * [[Performance]]
  * [[Why GraphHopper]]?
