@@ -49,8 +49,9 @@ Use one of the following snippets to start development with GraphHopper
  request.algorithm("astar");
  GHResponse response = gh.route(request);
  print(response.distance() + " " + response.time());
- for(GHPoint point : response.points()) {
-    add(point.lat, point.lon);
+ PointList points = response.createPoints();
+ for(int i = 0; i < points.size(); i++) {
+    add(point.latitude(i), point.longitude(i));
  }
 ```
 
