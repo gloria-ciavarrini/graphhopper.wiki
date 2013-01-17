@@ -41,7 +41,7 @@ Use one of the following snippets to start development with GraphHopper
  gh.load("graph-hopper-folder");
 
  // Online: easily connect to your own hosted graphhopper web service
- GraphHopperAPI gh = new GraphHopper();
+ GraphHopperAPI gh = new GraphHopperWeb();
  gh.load("http://your-graphhopper-service.com/api");
 
  
