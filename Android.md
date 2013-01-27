@@ -1,7 +1,20 @@
 ## Set-up
-As starting point you can use [this example](https://github.com/graphhopper/graphhopper-android) which comes with a prebuilt graphhopper.jar.
+As starting point you can use [this example](https://github.com/graphhopper/graphhopper-android) which can be used nativly from Eclipse or NetBeans via pure maven command.
 
-To create the included jar from the graphhopper sources you have to call `mvn -DskipTests=true clean install assembly:single` on the command line - use the graphhopper-[version]-android.jar!
+*Before installation*
+ 0. Go to the Android SDK Manager and install 2.2 (API 8)
+
+**NetBeans/IntelliJ/Command line**
+ 1. Go to graphhopper sources and make sure `mvn -version` prints at least 3.0.3
+ 2. Create the graphhopper artifact via `mvn -DskipTests=true clean install`
+ 3. Download [Maven SDK Deployer](https://github.com/mosabua/maven-android-sdk-deployer) and execute `mvn install -P 2.2` - it uses [Android Maven Plugin](http://code.google.com/p/maven-android-plugin/wiki/GettingStarted) under the hood where you need to set up ANDROID_HOME
+ 5. Install Mapsforge in your local repository via the provided script `scripts/maven-install-mapsforge.sh`
+ 6. Now go to the graphhopper-android project, build and start GraphHopper via `mvn -DskipTests=true clean install android:deploy android:run`
+
+**Eclipse**
+ 0. Go to graphhopper sources
+ 1. Create the graphhopper jar via `mvn -DskipTests=true clean install assembly:single`
+ 2. Use the graphhopper-[version]-android.jar and copy it to the libs folder of graphhopper-android. Refresh and use it.
 
 ## Limitations
 
