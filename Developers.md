@@ -55,6 +55,8 @@ Use one of the following snippets to start development with GraphHopper
  }
 ```
 
+For more details on Android-usage have a look into this [Android site](https://github.com/graphhopper/graphhopper/wiki/Android)
+
 ### Create your UI
 
  * For an example of how to use graphhopper in a web application see the [graphhopper-web](https://github.com/graphhopper/graphhopper-web)
