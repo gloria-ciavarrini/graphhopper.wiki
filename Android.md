@@ -1,5 +1,5 @@
 ## Set-up
-As starting point you can use [this example](https://github.com/graphhopper/graphhopper-android) which can be used nativly from Eclipse or NetBeans via pure maven command.
+As starting point you can use [this example](https://github.com/graphhopper/graphhopper-android) which can be used from Eclipse or NetBeans via maven command line.
 
 *Before installation*
  0. Go to the Android SDK Manager and install 2.2 (API 8)
