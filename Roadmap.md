@@ -2,14 +2,14 @@ Bad news for you, good for me: GraphHopper is an open source project and there a
 
 Nevertheless I will move the project along this road:
 
- * more compact graph
- * route instructions
+ * Route instructions
  * Implement OSM import for bike/foot
- * full example of routing android (query by name not only by lat,lon)
- * make routing correct (turn restrictions!)
- * public transit: Time dependent graphs + algorithms and possibility to import GTFS
+ * Full example of offline routing for Android (query by name, not only by lat,lon)
+ * Make routing more precise correct (turn restrictions, speed limits)
+ * Public transit: Time dependent graphs + algorithms and possibility to import GTFS
  
 **Done**
 
- * Make routing on German-size road networks working in Java and city-sized networks on Android.
- * Make routing faster via bidirectional algorithms, contraction hierarchies, graph sorting, better OSM integration and more.
+ * More compact graph (nodes along a road stored in a separate storage => faster and reduced RAM usage)
+ * Make routing on German-size road networks working in Java and 500km^2 sized networks on Android.
+ * Make routing faster via bidirectional algorithms, contraction hierarchies, graph sorting, better OSM integration and some fine tuning.
