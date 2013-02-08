@@ -91,6 +91,8 @@ To process algorihtms you need a Graph. At the moment there is one implementatio
   * in-memory with a safe option (RAMDataAccess) and 
   * a memory mapped (MMapDataAccess).
 
+The interface _Graph_ is developed in the sense that the implementation can be as much efficient as possible - i.e. node ids and edge ids are successive (and so are just _indices_) and in the range of 0 to MAX-1.
+
 The data layout is the following:
 
 ![storage layout](http://karussell.files.wordpress.com/2012/12/storage-layout.png)
