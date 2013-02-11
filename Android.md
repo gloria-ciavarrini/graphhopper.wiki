@@ -12,9 +12,11 @@ As starting point you can use [this example](https://github.com/graphhopper/grap
  6. Now go to the graphhopper-android project, build and start GraphHopper via `mvn -DskipTests=true clean install android:deploy android:run`
 
 **Eclipse**
- 0. Go to graphhopper sources
- 1. Create the graphhopper jar via `mvn -DskipTests=true clean install assembly:single`
- 2. Use the graphhopper-[version]-android.jar and copy it to the libs folder of graphhopper-android. Refresh and use it.
+
+Import Sources as Android project. If you want to customize graphhopper itself do:
+ 1. Go to graphhopper sources
+ 2. Create the graphhopper jar via `mvn -DskipTests=true clean install assembly:single`
+ 3. Use the graphhopper-[version]-android.jar and copy it to the libs folder of graphhopper-android. Refresh and use it.
 
 ## Limitations
 
