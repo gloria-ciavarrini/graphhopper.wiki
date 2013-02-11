@@ -21,7 +21,7 @@ If you want to import full Germany do:
 
 For Germany it takes approx 25 minutes for the import and roughly 1 minute for the MiniUI to pop up.
 
-This rough user interface is only meant for debugging purposes!
+This rough user interface is only meant for debugging purposes - use graphhopper-web instead for a nice user interface!
 
 ## Start Development
 
@@ -40,7 +40,7 @@ Use one of the following snippets to start development with GraphHopper
  GraphHopperAPI gh = new GraphHopper().forAndroid();
  gh.load("graph-hopper-folder");
 
- // Online: easily connect to your own hosted graphhopper web service
+ // Online: Connect to your own hosted graphhopper web service, for GraphHopperWeb see graphhopper-web 
  GraphHopperAPI gh = new GraphHopperWeb();
  gh.load("http://your-graphhopper-service.com/api");
 
