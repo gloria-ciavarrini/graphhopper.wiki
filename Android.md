@@ -25,5 +25,5 @@ As starting point you can use [this example](https://github.com/graphhopper/grap
 
 ## Example
 
-Areas as large as Berlin already work:
+Routes for areas of up to 500km^2 are calculated in under 5s
 ![simple routing](http://karussell.files.wordpress.com/2012/09/graphhopper-android.png)
