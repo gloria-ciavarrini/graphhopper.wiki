@@ -18,6 +18,17 @@ Import Sources as Android project. If you want to customize graphhopper itself d
  2. Create the graphhopper jar via `mvn -DskipTests=true clean install assembly:single`
  3. Use the graphhopper-[version]-android.jar and copy it to the libs folder of graphhopper-android. Refresh and use it.
 
+**Maps**
+
+Now that you have a running android app you need to copy somehow the routing and maps data. 
+
+ * [Download the raw openstreetmap file](http://download.geofabrik.de/openstreetmap/) - you'll need that only for the next step to create the routing data
+ * Execute run.sh (which lays in [graphhopper](https://github.com/graphhopper/graphhopper)). This creates the routing data
+ * [Download a map](http://download.mapsforge.org/maps/) e.g. berlin.map
+ * Copy berlin.map into the created berlin-gh folder
+ * Optional: Bundle a graphhopper zip file via cd berlin-gh;zip -r berlin.ghz *
+ * Now copy the .ghz file or the -gh folder to android. E.g. use [SSHDroid](https://play.google.com/store/apps/details?id=berserker.android.apps.sshdroid): scp -P 2222 berlin.ghz  root@$URL:/sdcard/graphhopper/maps/
+
 ## Limitations
 
  * For now OSMReader does not work on Android due to some javax.xml dependencies. But you can simply create the graphhopper folder on your desktop and copy them to the Android storage.
