@@ -14,7 +14,7 @@ GraphStorage graph = gb.load();
 Path path = new DijkstraSimple().calcPath(fromId, toId);
 ```
 
-### Now with Prepare graph
+### LevelGraph - boosting queries
 
 ```java
 // Creating and saving the graph
