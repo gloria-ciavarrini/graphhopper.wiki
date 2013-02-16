@@ -54,7 +54,7 @@ Use one of the following snippets to start development with GraphHopper
     add(point.latitude(i), point.longitude(i));
  }
 ```
-If you want direct access to the more low-level API you can use [this snippet](https://github.com/graphhopper/graphhopper/wiki/LowLevelAPI).
+If you want direct access to the more low-level API you can use [this snippet](https://github.com/graphhopper/graphhopper/wiki/Low-Level-API).
 For more details on Android-usage have a look into this [Android site](https://github.com/graphhopper/graphhopper/wiki/Android)
 
 ### Create your UI
