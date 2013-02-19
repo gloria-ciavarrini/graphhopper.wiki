@@ -91,11 +91,13 @@ To process algorihtms you need a Graph. At the moment there is one implementatio
   * in-memory with a safe option (RAMDataAccess) and 
   * a memory mapped (MMapDataAccess).
 
-The interface _Graph_ is developed in the sense that the implementation can be as much efficient as possible - i.e. node ids and edge ids are successive (and so are just _indices_) and in the range of 0 to MAX-1.
+The interface _Graph_ is developed in the sense that the implementation can be as much efficient as possible - i.e. node ids and edge ids are successive (and so are just _indices_) and in the range of 0 to MAX-1. This design could be used to have an array-like structure in the underlying DataAccess implementation like it is currently the case.
 
 The data layout is the following:
 
 ![storage layout](http://karussell.files.wordpress.com/2012/12/storage-layout.png)
+
+Keep in mind that although the nodes 4 and 6 have no edges they still 'exist' and consume space in the current implementations of DataAccess.
 
 The neo4j and tinkerpop implementations in _graphhopper-experiments_ are highly experimental und no longer supported/recommended.
 
