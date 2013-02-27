@@ -30,8 +30,8 @@ Now that you have a running android app you need to copy somehow the routing and
  * Execute run.sh (which lays in [graphhopper](https://github.com/graphhopper/graphhopper)). This creates the routing data
  * [Download a map](http://download.mapsforge.org/maps/) e.g. berlin.map
  * Copy berlin.map into the created berlin-gh folder
- * Optional: Bundle a graphhopper zip file via cd berlin-gh;zip -r berlin.ghz *
- * Now copy the .ghz file or the -gh folder to android. E.g. use [SSHDroid](https://play.google.com/store/apps/details?id=berserker.android.apps.sshdroid): scp -P 2222 berlin.ghz  root@$URL:/sdcard/graphhopper/maps/
+ * Optional Compression Step: Bundle a graphhopper zip file via cd berlin-gh;zip -r berlin.ghz *
+ * Now copy the berlin-gh folder from step 4 (or the .ghz file from step 5) to android. E.g. use [SSHDroid](https://play.google.com/store/apps/details?id=berserker.android.apps.sshdroid): scp -P 2222 berlin.ghz  root@$URL:/sdcard/graphhopper/maps/
 
 ## Limitations
 
