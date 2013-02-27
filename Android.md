@@ -41,5 +41,6 @@ Now that you have a running android app you need to copy somehow the routing and
 
 ## Example
 
-Routes for areas of up to 500km^2 are calculated in under 5s
+Routes for areas of up to 500km^2 are calculated in under 5s with the help of Contraction Hierarchies
+
 ![simple routing](http://karussell.files.wordpress.com/2012/09/graphhopper-android.png)
