@@ -5,5 +5,5 @@ Why not enhance existing solutions?
 GraphHopper is build
  * based on several unit tests
  * it should be simple to use and integrate
- * ... and memory efficient => being able to run on Android
+ * fast and memory efficient => being able to run on Android
  * only a few dependencies => < 5MB
