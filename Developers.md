@@ -68,16 +68,14 @@ If you develop a web application there is graphhopper-web. The simple API (json,
 
 To get a better understanding also take a look in the source code, especially in the unit tests! There are mainly three parts:
 
-### 1. The Algorithms
+### 1. Data Import
 
-In the routing package you'll find all kind of shortest path algorithms like Dijkstra or A* etc. For those algorithms you need a graph.
-
-At the moment every algorithm needs a kind of path extraction: from the shortest path tree one needs to determine the actual route, including the distance, time and exact latitude,longitude for every point. For bidirectional algorithms this is a bit more complicated and done in PathBidirRef. For _Contraction Hierarchies_ one needs to additionally find the shortcutted node/edge and process this recursivly - this is done in Path4CH.
+The default import is done via OSMReader which imports OpenStreetMap data. You can configure it via API or use the run.sh script which utilizes the config.properties where you can specify if it should read CAR, FOOT etc or all at once. You'll have to make sure that you allocate enough memory for your specific graph (E.g. ~1GB for Germany). The import process shouldn't take that long. E.g. complete germany with 30mio edges and 30mio nodes takes about 20 minutes on my oldish laptop. Additionally it will take time if you choose osmreader.chShortcuts=fastest in the config.properties which will dramatically improve query time.
 
 ### 2. The Graph
 
-To process algorihtms you need a Graph. At the moment there is one implementation GraphStorage which can be used: 
-  * in-memory with a safe option (RAMDataAccess) and 
+To process algorithms you need a _Graph_. At the moment there is one main implementation GraphStorage which can be used: 
+  * in-memory with a safe/flush option (RAMDataAccess) and 
   * a memory mapped (MMapDataAccess).
 
 The interface _Graph_ is developed in the sense that the implementation can be as much efficient as possible - i.e. node ids and edge ids are successive (and so are just _indices_) and in the range of 0 to MAX-1. This design could be used to have an array-like structure in the underlying DataAccess implementation like it is currently the case.
@@ -86,17 +84,19 @@ The data layout is the following:
 
 ![storage layout](http://karussell.files.wordpress.com/2012/12/storage-layout.png)
 
-Keep in mind that although the nodes 4 and 6 have no edges they still 'exist' and consume space in the current implementations of DataAccess.
+For you custom data import keep in mind that although the nodes 4 and 6 have no edges they still 'exist' and consume space in the current implementations of DataAccess. For OSMReader this cannot be the case as separate networks with only a small number of nodes are removed (very likely OSM bugs).
+
+For some algorithms there are special implementations of the Graph. E.g. there is a LevelGraphStorage which is a Graph with the possibility to store shortcut edges and a level for every node. This special storage is necessary for _Contraction Hierarchies_. For this the graph needs also some preprocessing (which can take several hours for bigger areas like Europe) which is done in the OSMReader when configured (osmreader.chShortcuts=fastest) or via API in PrepareContractionHierarchies. In order to use the shortcuts and get the benefits of the optimized graph you must use the algorithm returned from createAlgo() in the preparation class.
+
+A LevelGraphStorage (and all subclasses of GraphStorage) cannot read files created with GraphStorage and vice versa. Also there is a file version which is changed if the data structure of GraphHopper gets incompatible to the previous versions.
 
 The neo4j and tinkerpop implementations in _graphhopper-experiments_ are highly experimental und no longer supported/recommended.
 
-For some algorithms there are special implementations of the Graph. E.g. there is a LevelGraphStorage which is a Graph with the possibility to store shortcut edges and a level for every node. This special storage is necessary for _Contraction Hierarchies_. For this the graph needs also some preprocessing (which can take several hours for bigger areas) which is done in the OSMReader when configured (levelgraph=true and e.g. chShortcuts=fastest) or via API in PrepareContractionHierarchies. In order to use the shortcuts and get the benefits of the optimized graph you must use the algorithm returned from createAlgo() in the preparation class.
+### 3. The Algorithms
 
-A subclass of GraphStorage cannot read normal GraphStorage files and vice versa. Also if GraphHopper version make major steps the storage files are not interchangable. Both is ensured via a version stamp in the file.
+In the routing package you'll find some shortest path algorithms like Dijkstra or A* etc. For those algorithms you need a _Graph_.
 
-### 3. Data Import
-
-The default import is done via OSMReader which imports OpenStreetMap data. You can configure it via API or use the run.sh script which utilizes the config.properties. You'll have to make sure that you allocate enough memory for your specific graph. The import process shouldn't take that long. E.g. complete germany with 30mio edges and 30mio nodes takes about 20 minutes on my oldish laptop. If you have more memory you can even avoid the double read and it'll take only 10minutes, so 1mio data entries in 10seconds.
+An algorithm needs a kind of path extraction: from the shortest-path-tree one needs to determine the route (list of edges) including the distance and time. Afterwards from this list the exact point (latitude,longitude) can be determined. For bidirectional algorithms this is a bit more complicated and done in PathBidirRef. For _Contraction Hierarchies_ one needs to additionally find the shortcutted edges and process them recursivly - this is done in Path4CH.
 
 Further Links
 ---------------
