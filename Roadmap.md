@@ -1,6 +1,8 @@
 Bad news for you, good for me: GraphHopper is an open source project and there are no deadlines.
 
-Nevertheless I will move the project along this road:
+Progress can be seen in [this Trello board](https://trello.com/b/kqfg4Y7p).
+
+The project will move along this road:
 
  * Route instructions
  * Implement OSM import for bike/foot
