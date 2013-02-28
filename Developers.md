@@ -9,11 +9,8 @@ Try out GraphHopper with the following command which will make Unterfranken (par
   3. if you leave the 'ui' away and specify osmreader.runshortestpath=true in the config.properties it'll run some shortest path queries on it
   4. if you want a faster, more comprehensive and beautiful UI then try out [graphhopper-web](https://github.com/graphhopper/graphhopper-web)!
 
-After the UI popped up you can drag to move the map or scroll to zoom like in ordinary maps apps.
-Click once to select a departure and another click to select the destination.
-Then a route should pop up like in this shiny [image](http://karussell.files.wordpress.com/2012/06/graphhopper.png). Some more visualization of
- * [a bidirectional Dijkstra](http://karussell.files.wordpress.com/2012/06/bidijkstra.gif)
- * [A*](http://karussell.files.wordpress.com/2012/07/astar.gif)
+After this raw Swing UI popped up you can drag to move the map or scroll to zoom like in ordinary maps apps. Click once to select a departure and another click to select the destination.
+Then a route should pop up like in this shiny [image](http://karussell.files.wordpress.com/2012/06/graphhopper.png). Some more visualization of [a bidirectional Dijkstra](http://karussell.files.wordpress.com/2012/06/bidijkstra.gif) and [A*](http://karussell.files.wordpress.com/2012/07/astar.gif)
 
 ## Start Development
 
