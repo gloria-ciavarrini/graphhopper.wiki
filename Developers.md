@@ -9,7 +9,6 @@ Try out GraphHopper with the following command which will make Unterfranken (par
   3. if you leave the 'ui' away and specify osmreader.runshortestpath=true in the config.properties it'll run some shortest path queries on it
   4. if you want a faster, more comprehensive and beautiful UI then try out [graphhopper-web](https://github.com/graphhopper/graphhopper-web)!
 
-When executing the command again, then the existing graphhopper road-files and jars will be used. So, the UI should pop up fast (~2 seconds).
 After the UI popped up you can drag to move the map or scroll to zoom like in ordinary maps apps.
 Click once to select a departure and another click to select the destination.
 Then a route should pop up like in this shiny [image](http://karussell.files.wordpress.com/2012/06/graphhopper.png). Some more visualization of
