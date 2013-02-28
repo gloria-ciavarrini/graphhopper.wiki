@@ -50,7 +50,7 @@ For more details on Android-usage have a look into this [Android site](https://g
 
  * For an example of how to use graphhopper in a web application see the [graphhopper-web](https://github.com/graphhopper/graphhopper-web)
  * For an Android example see [graphhopper-android](https://github.com/graphhopper/graphhopper-android/)
- * You can use graphhopper on the Desktop with the help of the yet outdated [mapsforge swing library] http://osm4j.svn.sourceforge.net/viewvc/osm4j/trunk/lib/
+ * You can use graphhopper on the Desktop with the help of the yet outdated [mapsforge swing library](http://osm4j.svn.sourceforge.net/viewvc/osm4j/trunk/lib/)
 
 ### Notes
 
