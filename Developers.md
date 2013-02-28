@@ -59,10 +59,10 @@ In order to integrate GraphHopper into your application you could use some lower
 If you develop for Android have a look into graphhopper-android. For smallish graph (e.g. size of Berlin) use a RAMDataAccess driven GraphStorage (loads all into memory). For larger ones use the ContractionHierarchies preparation class and MMapDataAccess to avoid OutOfMemoryErrors. 
 
 If you develop a web application there is graphhopper-web. The simple API (json,jsonp,binary) in graphhopper-web is optimized regarding several aspects:
- * It tries to return a smallish data set (a JavaScript ArrayBuffer, gzip filter)
+ * It tries to return a smallish data set (encoded polyline, gzip filter)
  * It enables cross-site scripting on the server- and client-site (jQuery, header setting)
- * It utilizes the new jquery deferred to chain ajax requests and avoids browser UI blocking.
  * To make things simple it uses the GeoCoder called Nominatim to get the name for a latitude+longitude point or vice versa.
+ * Where it utilizes the jquery Deferred object to chain ajax requests and avoids browser UI blocking when resolving locations in parallel.
 
 ## Technical Overview
 
