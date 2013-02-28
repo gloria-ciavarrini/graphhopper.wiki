@@ -3,4 +3,5 @@
  * [[Why GraphHopper]]?
  * GraphHopper on [[Android]]
  * [[Performance]]
- * What you can do with GraphHopper: [[Use Cases]]
+ * [[Roadmap]]
+ * [[Use Cases]]
