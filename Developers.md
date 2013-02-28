@@ -7,6 +7,7 @@ Try out GraphHopper with the following command which will make Unterfranken (par
   1. it downloads 40MB, unzips it to 450MB and creates road-files for graphhopper in unterfranken-gh (40MB)
   2. it builds the graphhopper jars
   3. if you leave the 'ui' away and specify osmreader.runshortestpath=true in the config.properties it'll run some shortest path queries on it
+  4. if you want a faster, more comprehensive and beautiful UI then try out [graphhopper-web](https://github.com/graphhopper/graphhopper-web)!
 
 When executing the command again, then the existing graphhopper road-files and jars will be used. So, the UI should pop up fast (~2 seconds).
 After the UI popped up you can drag to move the map or scroll to zoom like in ordinary maps apps.
@@ -14,14 +15,6 @@ Click once to select a departure and another click to select the destination.
 Then a route should pop up like in this shiny [image](http://karussell.files.wordpress.com/2012/06/graphhopper.png). Some more visualization of
  * [a bidirectional Dijkstra](http://karussell.files.wordpress.com/2012/06/bidijkstra.gif)
  * [A*](http://karussell.files.wordpress.com/2012/07/astar.gif)
-
-If you want to import full Germany do:
-
-> ./run.sh germany.osm ui
-
-For Germany it takes approx 25 minutes for the import and roughly 1 minute for the MiniUI to pop up.
-
-This rough user interface is only meant for debugging purposes - use graphhopper-web instead for a nice user interface!
 
 ## Start Development
 
