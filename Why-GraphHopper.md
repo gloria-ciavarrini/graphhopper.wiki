@@ -4,7 +4,7 @@ Why not enhance existing solutions?
 
 GraphHopper instead
  * is solid as it is based on several unit tests
- * it should be simple to use and integrate
- * fast and memory efficient => being able to run on Android
+ * should be simple to use and integrate
+ * is fast and memory efficient => e.g. being able to run German wide queries on Android
  * only a few dependencies => < 5MB
  * it is business friendly via Apache License 2.0
