@@ -1,6 +1,6 @@
 ## Try out
 
-Before you start install the latest jdk (jdk6 or jdk7). Then grab the sources and make Unterfranken (part of Germany) routable:
+Before you start install the latest jdk (jdk6 or jdk7). Then grab the graphhopper sources and make Unterfranken (part of Germany) routable:
 
 > ./run.sh unterfranken.osm ui
 
