@@ -4,7 +4,7 @@ Before you start install the latest jdk (jdk6 or jdk7). Then grab the graphhoppe
 
 > ./run.sh unterfranken.osm ui
 
-  1. It downloads 40MB, unzips it to 450MB and creates road-files for graphhopper in unterfranken-gh (40MB)
+  1. It downloads 40MB, unzips it to 450MB and creates road-files for graphhopper in unterfranken-gh (20MB)
   2. It builds the graphhopper jars. If Maven is not available it will download it.
   3. If you leave the 'ui' away and specify osmreader.runshortestpath=true in the config.properties it'll run some shortest path queries on it
   4. If you want a faster, more comprehensive and beautiful UI then try out [graphhopper-web](https://github.com/graphhopper/graphhopper-web)! Also check out the [android version](https://github.com/graphhopper/graphhopper-android).
