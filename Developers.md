@@ -1,10 +1,14 @@
 ## Try out
 
-Before you start install the latest jdk (jdk6 or jdk7). Then grab the graphhopper sources and make Unterfranken (part of Germany) routable:
+Before you start install jdk6 or jdk7 and do:
 
-> ./run.sh unterfranken.osm ui
+```bash
+$ git clone git://github.com/graphhopper/graphhopper.git
+$ cd graphhopper
+$ ./run.sh unterfranken.osm ui
+```
 
-  1. It downloads 40MB, unzips it to 450MB and creates road-files for graphhopper in unterfranken-gh (20MB)
+  1. These steps make a part of Germany routable. It'll download and unzip the osm file. Then it creates routable files for graphhopper in unterfranken-gh.
   2. It builds the graphhopper jars. If Maven is not available it will download it.
   3. If you leave the 'ui' away and specify osmreader.runshortestpath=true in the config.properties it'll run some shortest path queries on it
   4. If you want a faster, more comprehensive and beautiful UI then try out [graphhopper-web](https://github.com/graphhopper/graphhopper-web)! Also check out the [android version](https://github.com/graphhopper/graphhopper-android).
@@ -14,8 +18,7 @@ Then a route should pop up like in this shiny [image](http://karussell.files.wor
 
 ## Start Development
 
- * Run ```git clone https://github.com/graphhopper/graphhopper.git```
- * Open the project with NetBeans or enable Maven in your IDE. [Maven](http://maven.apache.org/download.cgi) is downloaded if not installed when executing run.sh.
+Open the project with NetBeans or enable Maven in your IDE. [Maven](http://maven.apache.org/download.cgi) is downloaded if not installed when executing run.sh.
 
 Use one of the following snippets to start development with GraphHopper 
 
