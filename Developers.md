@@ -16,6 +16,12 @@ $ ./run.sh unterfranken.osm ui
 After this raw Swing UI popped up you can drag to move the map or scroll to zoom like in ordinary maps apps. Click once to select a departure and another click to select the destination.
 Then a route should pop up like in this shiny [image](http://karussell.files.wordpress.com/2012/06/graphhopper.png). Some more visualization of [a bidirectional Dijkstra](http://karussell.files.wordpress.com/2012/06/bidijkstra.gif) and [A*](http://karussell.files.wordpress.com/2012/07/astar.gif)
 
+## Problems
+
+If you have problems please let us know via our [mailing list](http://lists.openstreetmap.org/listinfo/graphhopper).
+
+If you're sure you found a bug, then do not hesitate and [report it!](https://github.com/graphhopper/graphhopper/issues)!
+
 ## Start Development
 
 Open the project with NetBeans or enable Maven in your IDE. [Maven](http://maven.apache.org/download.cgi) is downloaded to ```graphhopper/maven``` if not installed when executing run.sh.
