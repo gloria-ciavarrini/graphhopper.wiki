@@ -18,7 +18,7 @@ Then a route should pop up like in this shiny [image](http://karussell.files.wor
 
 ## Start Development
 
-Open the project with NetBeans or enable Maven in your IDE. [Maven](http://maven.apache.org/download.cgi) is downloaded if not installed when executing run.sh.
+Open the project with NetBeans or enable Maven in your IDE. [Maven](http://maven.apache.org/download.cgi) is downloaded to ```graphhopper/maven``` if not installed when executing run.sh.
 
 Use one of the following snippets to start development with GraphHopper 
 
