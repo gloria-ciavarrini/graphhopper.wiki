@@ -20,7 +20,7 @@ Then a route should pop up like in this shiny [image](http://karussell.files.wor
 
 If you have problems please let us know via our [mailing list](http://lists.openstreetmap.org/listinfo/graphhopper).
 
-If you're sure you found a bug, then do not hesitate and [report it!](https://github.com/graphhopper/graphhopper/issues)!
+If you're sure you found a bug, then do not hesitate and [report it](https://github.com/graphhopper/graphhopper/issues)!
 
 ## Start Development
 
