@@ -11,8 +11,8 @@ Go to the Android SDK Manager and install 2.2 (API 8) and do and the command lin
 ```bash
 $ git clone git://github.com/graphhopper/graphhopper.git
 $ cd graphhopper
-$ # optionally switch to more stable branch
-$ # git checkout 0.1
+$ # switch to branch which surely works with android
+$ git checkout 0.1
 ```
 
 **Maven Command line**
