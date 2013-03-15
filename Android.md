@@ -10,9 +10,9 @@ As starting point you can use [the demo project](https://github.com/graphhopper/
 ```bash
 $ git clone git://github.com/graphhopper/graphhopper.git graphhopper
 $ # switch to stable branch
-$ cd graphhopper; git checkout 0.1; ./run.sh your-area.osm
+$ cd graphhopper; git checkout 0.1; ./run.sh your-area.osm; cd ..
 $ git clone git://github.com/graphhopper/graphhopper-android.git graphhopper-android
-$ cd graphhopper-android; git checkout 0.1
+$ cd graphhopper-android; git checkout 0.1; cd ..
 ```
 
 And go to the Android SDK Manager and install 2.2 (API 8)
