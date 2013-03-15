@@ -5,6 +5,8 @@ Before you start install jdk6 or jdk7 and do:
 ```bash
 $ git clone git://github.com/graphhopper/graphhopper.git
 $ cd graphhopper
+$ # optionally switch to more stable branch
+$ # git checkout 0.1
 $ ./run.sh unterfranken.osm ui
 ```
 
