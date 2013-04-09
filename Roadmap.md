@@ -1,7 +1,5 @@
 Bad news for you, good for me: GraphHopper is an open source project and there are no deadlines.
 
-Progress can be seen in [this Trello board](https://trello.com/b/kqfg4Y7p).
-
  * Route instructions
  * Implement OSM import for bike/foot
  * Full example of offline routing for Android (query by name, not only by lat,lon)
