@@ -2,8 +2,6 @@ Bad news for you, good for me: GraphHopper is an open source project and there a
 
 Progress can be seen in [this Trello board](https://trello.com/b/kqfg4Y7p).
 
-The project will move along this road:
-
  * Route instructions
  * Implement OSM import for bike/foot
  * Full example of offline routing for Android (query by name, not only by lat,lon)
@@ -12,6 +10,6 @@ The project will move along this road:
  
 **Done**
 
- * More compact graph (nodes along a road stored in a separate storage => faster and reduced RAM usage)
- * Make routing on German-size road networks working in Java and 500km^2 sized networks on Android.
- * Make routing faster via bidirectional algorithms, contraction hierarchies, graph sorting, better OSM integration and some fine tuning.
+ * More compact graph (nodes along a way are stored in a separate storage => faster and reduced RAM usage)
+ * Made routing working world wide. Make German-sized sized networks working on Android.
+ * Made routing faster via bidirectional algorithms, contraction hierarchies, graph sorting, better OSM integration and some fine tuning.
