@@ -75,15 +75,19 @@ If you develop a web application there is graphhopper-web. The simple API (json,
 
 ## Web Service Deployment
 
-It is recommended to use java 7 and jetty 8. But other versions or tomcat should also work. Create a war file `mvn clean war:war` and copy this to your jetty installation. Then copy web/config.properties also there and point it to the required graphhopper folder.
+For simplicity you could just start jetty from maven and schedule it as background job: `nohup mvn jetty:run`. Then your service should be accessible on port 8989. For production usage this is not recommended.
 
-Increase the Xmx/Xms values e.g. for world wide coverage with a hierarchical graph I do the following in bin/jetty.sh
+Instead install the latest jetty (8 or 9) as a service. Tomcat should also work. Then create a war file via `mvn clean war:war` and copy it from the target/ folder to your jetty installation. Then copy web/config.properties also there and change this properties file to point to the required graphhopper folder.
+
+Increase the Xmx/Xms values of your jetty server e.g. for world wide coverage with a hierarchical graph I do the following in bin/jetty.sh
 ```bash
 export JAVA=java-home/bin/java
 export JAVA_OPTIONS="-server -Xconcurrentio -Xmx15000m -Xms15000m"
 ```
 
-None-hierarchical graphs should be limited to a certain distance otherwise you'll require lots of RAM per request!
+Important notes:
+ * none-hierarchical graphs should be limited to a certain distance otherwise you'll require lots of RAM per request!
+ * if you have strange speed problems which could be related to low memory you can try to [entire disable swap](http://askubuntu.com/questions/103915/how-do-i-configure-swappiness). Or just try it out via `sudo swapoff -a`. Swapping out is very harmful to Java programs especially when the GC kicks in.
 
 ## Technical Overview
 
