@@ -18,7 +18,7 @@ If you have problems please let us know via our [mailing list](http://lists.open
 
 ## Start Development
 
-Open the project with NetBeans or enable Maven in your IDE. [Maven](http://maven.apache.org/download.cgi) is downloaded to ```graphhopper/maven``` if not installed when executing run.sh.
+Open the project with NetBeans or enable Maven in your IDE. [Maven](http://maven.apache.org/download.cgi) is downloaded to ```graphhopper/maven``` if not installed when executing graphhopper.sh.
 
 Use one of the following snippets to start development with GraphHopper 
 
@@ -50,8 +50,8 @@ For more details on Android-usage have a look into this [Android site](https://g
 
 ### Create your UI
 
- * For an example of how to use graphhopper in a web application see the [graphhopper-web](https://github.com/graphhopper/graphhopper-web)
- * For an Android example see [graphhopper-android](https://github.com/graphhopper/graphhopper-android/)
+ * For an example of how to use graphhopper in a web application see the [graphhopper-web](https://github.com/graphhopper/graphhopper/tree/master/web)
+ * For an Android example see [graphhopper-android](https://github.com/graphhopper/graphhopper/tree/master/android)
  * You can use graphhopper on the Desktop with the help of the yet outdated [mapsforge swing library](http://osm4j.svn.sourceforge.net/viewvc/osm4j/trunk/lib/). The new 'rewrite' branch of mapsforge will help here soon.
 
 ### Notes
@@ -68,7 +68,7 @@ If you develop a web application there is graphhopper-web. The simple API (json,
 
 ## Web Service Deployment
 
-For simplicity you could just start jetty from maven and schedule it as background job: `cd web; nohup ./graphhopper.sh web unterfranken.osm`. Then your service should be accessible on port 8989. For production usage this is not recommended.
+For simplicity you could just start jetty from maven and schedule it as background job: `nohup ./graphhopper.sh web unterfranken.osm`. Then your service should be accessible on port 8989. For production usage this is not recommended.
 
 Instead install the latest jetty (8 or 9) as a service. Tomcat should also work. Then create a war file via `mvn clean war:war` and copy it from the target/ folder to your jetty installation. Then copy web/config.properties also there and change this properties file to point to the required graphhopper folder.
 
@@ -88,7 +88,7 @@ To get a better understanding also take a look in the source code, especially in
 
 ### 1. Data Import
 
-The default import is done via OSMReader which imports OpenStreetMap data. You can configure it via API or use the run.sh script which utilizes the config.properties where you can specify if it should read CAR, FOOT etc or all at once. You'll have to make sure that you allocate enough memory for your specific graph (E.g. ~1GB for Germany). The import process shouldn't take that long. E.g. complete germany with 30mio edges and 30mio nodes takes about 20 minutes on my oldish laptop. Additionally it will take time if you choose osmreader.chShortcuts=fastest in the config.properties which will dramatically improve query time.
+The default import is done via OSMReader which imports OpenStreetMap data. You can configure it via API or use the graphhopper.sh script which utilizes the config.properties where you can specify if it should read CAR, FOOT etc or all at once. You'll have to make sure that you allocate enough memory for your specific graph (E.g. ~1GB for Germany). The import process shouldn't take that long. E.g. complete germany with 30mio edges and 30mio nodes takes about 20 minutes on my oldish laptop. Additionally it will take time if you choose osmreader.chShortcuts=fastest in the config.properties which will dramatically improve query time.
 
 ### 2. The Graph
 
