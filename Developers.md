@@ -10,7 +10,7 @@ $ ./graphhopper.sh web unterfranken.osm
 
   1. These steps make a part of Germany routable. It'll download and unzip the osm file. Then it creates routable files for graphhopper in unterfranken-gh. It'll skip this step if files are already present.
   2. It builds the graphhopper jars. If Maven is not available it will automatically download it.
-  3. Also check try out the [android version](https://github.com/graphhopper/graphhopper/tree/master/android) with `./graphhopper.sh android`
+  3. Also check the [android version](https://github.com/graphhopper/graphhopper/wiki/Android)
 
 ## Contribute
 If you have problems please let us know via our [mailing list](http://lists.openstreetmap.org/listinfo/graphhopper).
