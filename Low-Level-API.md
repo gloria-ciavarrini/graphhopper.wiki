@@ -13,7 +13,8 @@ graph.flush();
 GraphStorage graph = gb.load();
 // Load index
 Location2IDIndex index = new Location2IDQuadtree(graph, dir);
-// or Location2IDIndex index = new Location2NodesNtree(graph, dir);
+// for newer versions instead do:
+// Location2IDIndex index = new Location2NodesNtree(graph, dir);
 if (!index.loadExisting())
     throw new IllegalStateException("location2id index cannot be loaded!");
 // calculate path
