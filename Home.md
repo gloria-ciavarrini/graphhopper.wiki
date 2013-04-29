@@ -5,4 +5,4 @@
     * [Twitter](https://twitter.com/graphhopp)
  * GraphHopper on [[Android]]
  * [[Roadmap]]
- * [Contributors](https://github.com/graphhopper/graphhopper/contributors)
+ * [Contributors](https://github.com/graphhopper/graphhopper/blob/master/CONTRIBUTORS.txt)
