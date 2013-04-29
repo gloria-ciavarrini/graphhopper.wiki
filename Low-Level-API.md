@@ -1,4 +1,28 @@
-### Example Usage without Location2Index
+###  Usage with Location2Index
+
+```java
+// Creating and saving the graph
+GraphBuilder gb = new GraphBuilder().location("some-folder").store(true);
+GraphStorage graph = gb.create();
+// Make a weighted edge between two nodes. False means the edge is directed.
+graph.edge(fromId, toId, cost, false);
+// Store to disc
+graph.flush();
+
+// Load graph
+GraphStorage graph = gb.load();
+// Load index
+Location2IDIndex index = new Location2IDQuadtree(graph, dir);
+// or Location2IDIndex index = new Location2NodesNtree(graph, dir);
+if (!index.loadExisting())
+    throw new IllegalStateException("location2id index cannot be loaded!");
+// calculate path
+int fromId = index.findID(latitudeFrom, longituteFrom);
+int toId = index.findID(latitudeTo, longituteTo);
+Path path = new DijkstraSimple().calcPath(fromId, toId);
+```
+
+### Usage without Location2Index
 
 ```java
 // Creating and saving the graph
@@ -14,7 +38,7 @@ GraphStorage graph = gb.load();
 Path path = new DijkstraSimple().calcPath(fromId, toId);
 ```
 
-### LevelGraph - boosting queries
+### LevelGraph - speed-up queries
 
 ```java
 // Creating and saving the graph
