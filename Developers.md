@@ -77,6 +77,13 @@ If you develop a web application there is graphhopper-web. The simple API (json,
 
 It is recommended to use java 7 and jetty 8. But other versions or tomcat should also work. Create a war file `mvn clean war:war` and copy this to your jetty installation. Then copy web/config.properties also there and point it to the required graphhopper folder.
 
+Increase the Xmx/Xms values e.g. for world wide coverage with a hierarchical graph I do the following in bin/jetty.sh
+```bash
+export JAVA=java-home/bin/java
+export JAVA_OPTIONS="-server -Xconcurrentio -Xmx15000m -Xms15000m"
+```
+
+None-hierarchical graphs should be limited to a certain distance otherwise you'll require lots of RAM per request!
 
 ## Technical Overview
 
