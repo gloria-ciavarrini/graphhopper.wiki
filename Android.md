@@ -16,7 +16,7 @@ $ ./graphhopper.sh import your-area.osm;
 
 And go to the Android SDK Manager and install 2.2 (API 8)
 
-**Either via Maven and Command line**
+**Either via Maven and Command line -> use this for NetBeans**
  1. Download [Maven SDK Deployer](https://github.com/mosabua/maven-android-sdk-deployer) and execute `mvn install -P 2.2` - it uses [Android Maven Plugin](http://code.google.com/p/maven-android-plugin/wiki/GettingStarted) under the hood where you need to set up ANDROID_HOME
  2. Install Mapsforge in your local repository via the provided script `scripts/maven-install-mapsforge.sh`
  3. Now do `./graphhopper.sh android`
@@ -24,10 +24,8 @@ And go to the Android SDK Manager and install 2.2 (API 8)
 **Or Eclipse**
 
 Import Sources as Android project. If you want to customize graphhopper itself do:
- 1. Go to graphhopper sources
- 2. do `./graphhopper.sh eclipse`
-
-Refresh your eclipse project and use it.
+ 1. `cd graphhopper; ./graphhopper.sh eclipse`
+ 2. Refresh your Eclipse project and use it.
 
 **Maps**
 
