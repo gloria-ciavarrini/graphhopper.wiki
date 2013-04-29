@@ -2,7 +2,7 @@
 
 ```java
 // Creating and saving the graph
-GraphBuilder gb = new GraphBuilder().location("some-folder").store(true);
+GraphBuilder gb = new GraphBuilder().location("some-folder-gh").store(true);
 GraphStorage graph = gb.create();
 // Make a weighted edge between two nodes. False means the edge is directed.
 graph.edge(fromId, toId, cost, false);
@@ -27,7 +27,7 @@ Path path = new DijkstraSimple().calcPath(fromId, toId);
 
 ```java
 // Creating and saving the graph
-GraphBuilder gb = new GraphBuilder().location("some-folder").store(true);
+GraphBuilder gb = new GraphBuilder().location("some-folder-gh").store(true);
 GraphStorage graph = gb.create();
 // Make a weighted edge between two nodes. False means the edge is directed.
 graph.edge(fromId, toId, cost, false);
@@ -43,7 +43,7 @@ Path path = new DijkstraSimple().calcPath(fromId, toId);
 
 ```java
 // Creating and saving the graph
-GraphBuilder gb = new GraphBuilder().location("some-folder").store(true).levelGraph(true);
+GraphBuilder gb = new GraphBuilder().location("some-folder-gh").store(true).levelGraph(true);
 GraphStorage graph = gb.create();
 // Make a weighted edge between two nodes. False means the edge is directed.
 graph.edge(fromId, toId, cost, false);
