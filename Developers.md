@@ -75,7 +75,7 @@ If you develop a web application there is graphhopper-web. The simple API (json,
 
 ## Web Service Deployment
 
-For simplicity you could just start jetty from maven and schedule it as background job: `nohup mvn jetty:run`. Then your service should be accessible on port 8989. For production usage this is not recommended.
+For simplicity you could just start jetty from maven and schedule it as background job: `cd web; nohup ./run.sh`. Then your service should be accessible on port 8989. For production usage this is not recommended.
 
 Instead install the latest jetty (8 or 9) as a service. Tomcat should also work. Then create a war file via `mvn clean war:war` and copy it from the target/ folder to your jetty installation. Then copy web/config.properties also there and change this properties file to point to the required graphhopper folder.
 
