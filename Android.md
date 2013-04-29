@@ -3,40 +3,38 @@
 [Download GraphHopper Demo](https://code.google.com/p/graphhopper/downloads/list)
 
 ## Set-up Development
-As starting point you can use [the demo project](https://github.com/graphhopper/graphhopper-android) which can be used from Eclipse or NetBeans via maven command line.
+As starting point you can use [the demo project](https://github.com/graphhopper/graphhopper/tree/master/android) which can be used from Eclipse or NetBeans via maven command line.
 
 ### Before installation
 
 ```bash
 $ git clone git://github.com/graphhopper/graphhopper.git graphhopper
-$ # switch to stable branch - to get your-area.osm see the 'Maps' section below
-$ cd graphhopper; git checkout 0.1; ./run.sh your-area.osm; cd ..
-$ git clone git://github.com/graphhopper/graphhopper-android.git graphhopper-android
-$ cd graphhopper-android; git checkout 0.1; cd ..
+$ # switch to a stable branch like 0.1 - to get your-area.osm see the 'Maps' section below
+$ cd graphhopper; git checkout 0.1; 
+$ ./graphhopper.sh import your-area.osm;
 ```
 
 And go to the Android SDK Manager and install 2.2 (API 8)
 
 **Maven Command line**
- 1. Go to graphhopper sources and make sure `mvn -version` prints at least 3.0.3
- 2. Create the graphhopper core artifact via `mvn -DskipTests=true clean install`
- 3. Download [Maven SDK Deployer](https://github.com/mosabua/maven-android-sdk-deployer) and execute `mvn install -P 2.2` - it uses [Android Maven Plugin](http://code.google.com/p/maven-android-plugin/wiki/GettingStarted) under the hood where you need to set up ANDROID_HOME
- 5. Install Mapsforge in your local repository via the provided script `scripts/maven-install-mapsforge.sh`
- 6. Now go to the graphhopper-android project, build and start GraphHopper via `mvn -DskipTests=true clean install android:deploy android:run`
+ 1. Download [Maven SDK Deployer](https://github.com/mosabua/maven-android-sdk-deployer) and execute `mvn install -P 2.2` - it uses [Android Maven Plugin](http://code.google.com/p/maven-android-plugin/wiki/GettingStarted) under the hood where you need to set up ANDROID_HOME
+ 2. Install Mapsforge in your local repository via the provided script `scripts/maven-install-mapsforge.sh`
+ 3. Now do `./graphhopper.sh android`
 
 **Eclipse**
 
 Import Sources as Android project. If you want to customize graphhopper itself do:
  1. Go to graphhopper sources
- 2. Create the graphhopper jar via `mvn -DskipTests=true clean install assembly:single`
- 3. Use the graphhopper-[version]-android.jar and copy it to the libs folder of graphhopper-android. Refresh and use it.
+ 2. do `./graphhopper.sh android`
+
+Refresh your eclipse project and use it.
 
 **Maps**
 
 Now that you have a running android app you need to copy somehow the routing and maps data. 
 
  1. [Download the raw openstreetmap file](http://download.geofabrik.de/openstreetmap/) - you'll need that only for the next step to create the routing data
- 2. Execute run.sh (which lays in [graphhopper](https://github.com/graphhopper/graphhopper)). This creates the routing data
+ 2. Execute `./graphhopper.sh import <your-osm-file>. This creates the routing data
  3. [Download a map](http://download.mapsforge.org/maps/) e.g. berlin.map
  4. Copy berlin.map into the created berlin-gh folder
  5. Optional Compression Step: Bundle a graphhopper zip file via cd berlin-gh;zip -r berlin.ghz *
