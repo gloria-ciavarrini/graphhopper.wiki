@@ -5,23 +5,16 @@ Before you start install jdk6 or jdk7 and do:
 ```bash
 $ git clone git://github.com/graphhopper/graphhopper.git
 $ cd graphhopper
-$ # optionally switch to more stable branch
-$ # git checkout 0.1
-$ ./run.sh unterfranken.osm ui
+$ ./graphhopper.sh web unterfranken.osm
 ```
 
   1. These steps make a part of Germany routable. It'll download and unzip the osm file. Then it creates routable files for graphhopper in unterfranken-gh.
   2. It builds the graphhopper jars. If Maven is not available it will download it.
-  3. If you leave the 'ui' away and specify osmreader.runshortestpath=true in the config.properties it'll run some shortest path queries on it
-  4. If you want a faster, more comprehensive and beautiful UI then try out [graphhopper-web](https://github.com/graphhopper/graphhopper-web)! Also check out the [android version](https://github.com/graphhopper/graphhopper-android).
-
-After this raw Swing UI popped up you can drag to move the map or scroll to zoom like in ordinary maps apps. Click once to select a departure and another click to select the destination.
-Then a route should pop up like in this shiny [image](http://karussell.files.wordpress.com/2012/06/graphhopper.png). Some more visualization of [a bidirectional Dijkstra](http://karussell.files.wordpress.com/2012/06/bidijkstra.gif) and [A*](http://karussell.files.wordpress.com/2012/07/astar.gif)
+  3. Also check try out the [android version](https://github.com/graphhopper/graphhopper/tree/master/android) with `./graphhopper.sh android`.
 
 ## Contribute
 If you have problems please let us know via our [mailing list](http://lists.openstreetmap.org/listinfo/graphhopper).
 
-If you're sure you found a bug, then do not hesitate and [report it](https://github.com/graphhopper/graphhopper/issues)!
 
 ## Start Development
 
@@ -59,7 +52,7 @@ For more details on Android-usage have a look into this [Android site](https://g
 
  * For an example of how to use graphhopper in a web application see the [graphhopper-web](https://github.com/graphhopper/graphhopper-web)
  * For an Android example see [graphhopper-android](https://github.com/graphhopper/graphhopper-android/)
- * You can use graphhopper on the Desktop with the help of the yet outdated [mapsforge swing library](http://osm4j.svn.sourceforge.net/viewvc/osm4j/trunk/lib/)
+ * You can use graphhopper on the Desktop with the help of the yet outdated [mapsforge swing library](http://osm4j.svn.sourceforge.net/viewvc/osm4j/trunk/lib/). The new 'rewrite' branch of mapsforge will help here soon.
 
 ### Notes
 
@@ -75,7 +68,7 @@ If you develop a web application there is graphhopper-web. The simple API (json,
 
 ## Web Service Deployment
 
-For simplicity you could just start jetty from maven and schedule it as background job: `cd web; nohup ./run.sh`. Then your service should be accessible on port 8989. For production usage this is not recommended.
+For simplicity you could just start jetty from maven and schedule it as background job: `cd web; nohup ./graphhopper.sh web unterfranken.osm`. Then your service should be accessible on port 8989. For production usage this is not recommended.
 
 Instead install the latest jetty (8 or 9) as a service. Tomcat should also work. Then create a war file via `mvn clean war:war` and copy it from the target/ folder to your jetty installation. Then copy web/config.properties also there and change this properties file to point to the required graphhopper folder.
 
