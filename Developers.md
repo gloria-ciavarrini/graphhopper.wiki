@@ -73,6 +73,11 @@ If you develop a web application there is graphhopper-web. The simple API (json,
  * To make things simple it uses the GeoCoder called Nominatim to get the name for a latitude+longitude point or vice versa.
  * Where it utilizes the jquery Deferred object to chain ajax requests and avoids browser UI blocking when resolving locations in parallel.
 
+## Web Service Deployment
+
+It is recommended to use java 7 and jetty 8. But other versions or tomcat should also work. Create a war file `mvn clean war:war` and copy this to your jetty installation. Then copy web/config.properties also there and point it to the required graphhopper folder.
+
+
 ## Technical Overview
 
 To get a better understanding also take a look in the source code, especially in the unit tests! There are mainly three parts:
