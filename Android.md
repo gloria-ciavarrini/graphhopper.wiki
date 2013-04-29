@@ -25,7 +25,7 @@ And go to the Android SDK Manager and install 2.2 (API 8)
 
 Import Sources as Android project. If you want to customize graphhopper itself do:
  1. Go to graphhopper sources
- 2. do `./graphhopper.sh android`
+ 2. do `./graphhopper.sh eclipse`
 
 Refresh your eclipse project and use it.
 
