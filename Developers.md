@@ -116,7 +116,7 @@ The neo4j and tinkerpop implementations in _graphhopper-experiments_ are highly 
 
 In the routing package you'll find some shortest path algorithms like Dijkstra or A* etc. For those algorithms you need a _Graph_.
 
-An algorithm needs a kind of path extraction: from the shortest-path-tree one needs to determine the route (list of edges) including the distance and time. Afterwards from this list the exact point (latitude,longitude) can be determined. For bidirectional algorithms this is a bit more complicated and done in PathBidirRef. For _Contraction Hierarchies_ one needs to additionally find the shortcutted edges and process them recursivly - this is done in Path4CH.
+An algorithm needs a kind of path extraction: from the shortest-path-tree one needs to determine the route (list of edges) including the distance and time. Afterwards from this list the exact point (latitude,longitude) can be determined. For bidirectional algorithms this is a bit more complicated and done in PathBidirRef. For [_Contraction Hierarchies_](http://ad-wiki.informatik.uni-freiburg.de/teaching/EfficientRoutePlanningSS2012) one needs to additionally find the shortcutted edges and process them recursivly - this is done in Path4CH.
 
 Further Links
 ---------------
