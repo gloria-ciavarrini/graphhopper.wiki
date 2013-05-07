@@ -48,6 +48,23 @@ Use one of the following snippets to start development with GraphHopper
 If you want direct access to the more low-level API you can use [this snippet](https://github.com/graphhopper/graphhopper/wiki/Low-Level-API).
 For more details on Android-usage have a look into this [Android site](https://github.com/graphhopper/graphhopper/wiki/Android)
 
+Use the following snippet in your pom.xml to integrate GraphHopper in your maven build:
+
+```xml
+<repositories>
+  <repository>
+    <id>sonatype-oss-public</id>
+    <url>https://oss.sonatype.org/content/groups/public/</url>
+    <releases>
+      <enabled>true</enabled>
+    </releases>
+    <snapshots>
+      <enabled>true</enabled>
+    </snapshots>
+  </repository>
+</repositories>
+```
+
 ### Create your UI
 
  * For an example of how to use graphhopper in a web application see the [graphhopper-web](https://github.com/graphhopper/graphhopper/tree/master/web)
