@@ -9,6 +9,7 @@ $ ./graphhopper.sh web unterfranken.osm
 # or for you favourite area do 
 # ./graphhopper.sh web europe/france.osm
 # ./graphhopper.sh web europe/germany/berlin.osm
+# ./graphhopper.sh web north-america/us/new-york.osm
 ```
 
   1. These steps make a part of Germany routable. It'll download and unzip the osm file. Then it creates routable files for graphhopper in unterfranken-gh. It'll skip this step if files are already present.
