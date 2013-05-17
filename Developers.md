@@ -6,16 +6,19 @@ Before you start install jdk6 or jdk7 and do:
 $ git clone git://github.com/graphhopper/graphhopper.git
 $ cd graphhopper
 $ ./graphhopper.sh web unterfranken.osm
-# or for you favourite area do 
-# ./graphhopper.sh web europe/france.osm
-# ./graphhopper.sh web europe/germany/berlin.osm
-# ./graphhopper.sh web north-america/us/new-york.osm
 ```
 
   1. These steps make a part of Germany routable. It'll download and unzip the osm file. Then it creates routable files for graphhopper in unterfranken-gh. It'll skip this step if files are already present.
   2. It builds the graphhopper jars. If Maven is not available it will automatically download it.
   3. Also check the [android version](https://github.com/graphhopper/graphhopper/wiki/Android)
 
+```bash
+For you favourite area do 
+$ ./graphhopper.sh web europe/france.osm
+$ ./graphhopper.sh web europe/germany/berlin.osm
+$ ./graphhopper.sh web north-america/us/new-york.osm
+# the format follows the link structure at http://download.geofabrik.de
+```
 ## Contribute
 If you have problems please let us know via our [mailing list](http://lists.openstreetmap.org/listinfo/graphhopper).
 
