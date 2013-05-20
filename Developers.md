@@ -15,9 +15,9 @@ $ ./graphhopper.sh web unterfranken.osm
 
 ```bash
 For you favourite area do 
-$ ./graphhopper.sh web europe/france.osm
-$ ./graphhopper.sh web europe/germany/berlin.osm
-$ ./graphhopper.sh web north-america/us/new-york.osm
+$ ./graphhopper.sh web europe_france.osm
+$ ./graphhopper.sh web europe_germany_berlin.osm
+$ ./graphhopper.sh web north-america_us_new-york.osm
 # the format follows the link structure at http://download.geofabrik.de
 ```
 ## Contribute
