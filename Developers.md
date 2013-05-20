@@ -39,7 +39,7 @@ Use one of the following snippets to start development with GraphHopper
  GraphHopperAPI gh = new GraphHopper().forMobile();
  gh.load("graph-hopper-folder");
 
- // Online: Connect to your own hosted graphhopper web service, for GraphHopperWeb see graphhopper-web 
+ // Online: Connect to your own hosted graphhopper web service, for GraphHopperWeb see the 'web' sub project
  GraphHopperAPI gh = new GraphHopperWeb();
  gh.load("http://your-graphhopper-service.com/api");
 
@@ -75,17 +75,17 @@ Use the following snippet in your pom.xml to integrate GraphHopper in your maven
 
 ### Create your UI
 
- * For an example of how to use graphhopper in a web application see the [graphhopper-web](https://github.com/graphhopper/graphhopper/tree/master/web)
- * For an Android example see [graphhopper-android](https://github.com/graphhopper/graphhopper/tree/master/android)
+ * For an example of how to use graphhopper in a web application see the [web subfolder](https://github.com/graphhopper/graphhopper/tree/master/web)
+ * For an Android example see [the android folder](https://github.com/graphhopper/graphhopper/tree/master/android)
  * You can use graphhopper on the Desktop with the help of the yet outdated [mapsforge swing library](http://osm4j.svn.sourceforge.net/viewvc/osm4j/trunk/lib/). The new 'rewrite' branch of mapsforge will help here soon.
 
 ### Notes
 
 In order to integrate GraphHopper into your application you could use some lower level classes to get more power out of it. E.g. query the graph by a geo point (latitude,longitude) - for that you get one of the implementations of Location2IDIndex. Then use that point to query a RoutingAlgorithm implementation.
 
-If you develop for Android have a look into graphhopper-android. For smallish graph (e.g. size of Berlin) use a RAMDataAccess driven GraphStorage (loads all into memory). For larger ones use the ContractionHierarchies preparation class and MMapDataAccess to avoid OutOfMemoryErrors. 
+If you develop for Android have a look into the android subfolder. For smallish graph (e.g. size of Berlin) use a RAMDataAccess driven GraphStorage (loads all into memory). For larger ones use the ContractionHierarchies preparation class and MMapDataAccess to avoid OutOfMemoryErrors. 
 
-If you develop a web application there is graphhopper-web. The simple API (json,jsonp,binary) in graphhopper-web is optimized regarding several aspects:
+If you develop a web application have a look into the web demo ('web' subfolder). The simple API (json,jsonp,binary) in this demo is optimized regarding several aspects:
  * It tries to return a smallish data set (encoded polyline, gzip filter)
  * It enables cross-site scripting on the server- and client-site (jQuery, header setting)
  * To make things simple it uses the GeoCoder called Nominatim to get the name for a latitude+longitude point or vice versa.
