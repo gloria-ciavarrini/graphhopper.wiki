@@ -36,7 +36,7 @@ Use one of the following snippets to start development with GraphHopper
  gh.load("graph-hopper-folder");
 
  // Offline API on Android
- GraphHopperAPI gh = new GraphHopper().forAndroid();
+ GraphHopperAPI gh = new GraphHopper().forMobile();
  gh.load("graph-hopper-folder");
 
  // Online: Connect to your own hosted graphhopper web service, for GraphHopperWeb see graphhopper-web 
