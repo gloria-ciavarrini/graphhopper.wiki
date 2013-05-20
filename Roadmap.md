@@ -1,4 +1,4 @@
-Bad news for you, good for me: GraphHopper is an open source project and there are no deadlines.
+Bad news for you, good for me: GraphHopper is an open source project and there are no deadlines ;) Nevertheless:
 
  * Route instructions -> #23
  * Full example of offline routing for Android (query by name, not only by lat,lon) -> #16
