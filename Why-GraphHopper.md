@@ -6,5 +6,5 @@ GraphHopper instead
  * is solid as it is based on many unit tests
  * is easy to integrate - even on mobile devices
  * is fast and memory efficient => e.g. being able to run German wide queries on Android
- * only a few dependencies which means it is also small < 5MB
+ * only a few dependencies which means it is also small
  * it is business friendly via Apache License 2.0
