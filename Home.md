@@ -2,8 +2,6 @@ Overview
 ---------------
  * [Introduction](https://github.com/graphhopper/graphhopper/blob/master/README.md)
  * [[Why GraphHopper]]
- * [[Roadmap]]
- * [Contributors](https://github.com/graphhopper/graphhopper/blob/master/CONTRIBUTORS.txt)
 
 **Development**
 ---------------
@@ -13,3 +11,5 @@ Overview
  * [[Low-Level-API]]
  * [[World-Wide-Road-Network]]
  * GraphHopper on [[Android]]
+ * [[Roadmap]]
+ * [Contributors](https://github.com/graphhopper/graphhopper/blob/master/CONTRIBUTORS.txt)
