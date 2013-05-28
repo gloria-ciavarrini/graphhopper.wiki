@@ -3,7 +3,7 @@ Overview
  * [Introduction](https://github.com/graphhopper/graphhopper/blob/master/README.md)
  * [[Why GraphHopper]]
 
-**Development**
+Development
 ---------------
  * [[Developers]]
  * [Mailing list](http://lists.openstreetmap.org/listinfo/graphhopper)
