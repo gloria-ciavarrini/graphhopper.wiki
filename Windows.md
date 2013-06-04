@@ -16,7 +16,7 @@ $ ./graphhopper.sh web europe_germany_berlin.osm
 
 Now graphhopper web should start. After this open [http://localhost:8989/](http://localhost:8989/) in your browser.
 
-# Troubleshooting
+### Troubleshooting
 
 For me JAVA_HOME was not correct so I had to overwrite it:
 ```bash
