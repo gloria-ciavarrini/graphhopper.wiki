@@ -7,8 +7,9 @@ Overview
 Development
 ---------------
  * [[Developers]]
+   * [[Android]]
+   * [[Windows]]
  * [Mailing list](http://lists.openstreetmap.org/listinfo/graphhopper)
- * [[Android]]
  * [[Low-Level-API]]
  * [[World-Wide-Road-Network]]
  * [[Roadmap]]
