@@ -73,6 +73,27 @@ Use the following snippet in your pom.xml to integrate GraphHopper in your maven
 </repositories>
 ```
 
+### Debug
+
+No special setup is required. Although it could make some problems to debug the web project. For NetBeans you need to add an action into nbactions.xml
+
+```xml
+ <action>
+        <actionName>CUSTOM-jetty:run debug</actionName>
+        <displayName>jetty:run debug</displayName>
+        <goals>
+            <goal>jetty:run</goal>
+        </goals>
+        
+        <properties>
+            <maven.test.skip>true</maven.test.skip>
+            <!-- for germany we need a bit more RAM -->
+            <Env.MAVEN_OPTS>-Dgraphhopper.config=../config.properties -Dgraphhopper.osmreader.osm=/media/SAMSUNG/maps/bayern.osm -Xms1500m -Xms1500m -XX:PermSize=50m -XX:MaxPermSize=50m -Xdebug -Xrunjdwp:transport=dt_socket,server=y,address=8000</Env.MAVEN_OPTS>
+        </properties>
+</action>
+```
+Take the MAVEN_OPTS to setup a different IDE e.g. the -Dgraphhopper.config 'trick'
+
 ### Create your UI
 
  * For an example of how to use graphhopper in a web application see the [web subfolder](https://github.com/graphhopper/graphhopper/tree/master/web)
@@ -102,6 +123,8 @@ Increase the Xmx/Xms values of your jetty server e.g. for world wide coverage wi
 export JAVA=java-home/bin/java
 export JAVA_OPTIONS="-server -Xconcurrentio -Xmx15000m -Xms15000m"
 ```
+
+For [[World-Wide-Road-Network]] we have a separate wiki page.
 
 Important notes:
  * none-hierarchical graphs should be limited to a certain distance otherwise you'll require lots of RAM per request!
