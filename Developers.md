@@ -45,12 +45,12 @@ Use one of the following snippets to start development with GraphHopper
 
  
  GHRequest request = new GHRequest(new GeoPoint(fromLat, fromLon), new GeoPoint(toLat, toLon));
- request.algorithm("astar");
+ request.setAlgorithm("astar");
  GHResponse response = gh.route(request);
- print(response.distance() + " " + response.time());
+ print(response.getDistance() + " " + response.getTime());
  PointList points = response.createPoints();
- for(int i = 0; i < points.size(); i++) {
-    add(point.latitude(i), point.longitude(i));
+ for(int i = 0; i < points.getSize(); i++) {
+    add(point.getLatitude(i), point.getLongitude(i));
  }
 ```
 If you want direct access to the more low-level API you can use [this snippet](https://github.com/graphhopper/graphhopper/wiki/Low-Level-API).
