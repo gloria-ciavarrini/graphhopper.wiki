@@ -31,7 +31,7 @@ Import Sources as Android project. If you want to customize graphhopper itself d
 Now that you have a running android app you need to copy somehow the routing and maps data. 
 
  1. [Download the raw openstreetmap file](http://download.geofabrik.de/openstreetmap/) - you'll need that only for the next step to create the routing data
- 2. Execute `./graphhopper.sh import <your-osm-file>. This creates the routing data
+ 2. Execute `./graphhopper.sh import <your-osm-file>`. This creates the routing data
  3. [Download a map](http://download.mapsforge.org/maps/) e.g. berlin.map
  4. Copy berlin.map into the created berlin-gh folder
  5. Optional Compression Step: Bundle a graphhopper zip file via cd berlin-gh;zip -r berlin.ghz *
