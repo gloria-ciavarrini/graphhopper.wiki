@@ -9,8 +9,7 @@ As starting point you can use [the demo project](https://github.com/graphhopper/
 
 ```bash
 $ git clone git://github.com/graphhopper/graphhopper.git graphhopper
-$ # switch to a stable branch like 0.1 - to get your-area.osm see the 'Maps' section below
-$ cd graphhopper; git checkout 0.1; 
+$ cd graphhopper
 $ ./graphhopper.sh import your-area.osm;
 ```
 
