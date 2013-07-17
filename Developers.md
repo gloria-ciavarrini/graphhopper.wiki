@@ -20,9 +20,6 @@ $ ./graphhopper.sh web europe_germany_berlin.osm
 $ ./graphhopper.sh web north-america_us_new-york.osm
 # the format follows the link structure at http://download.geofabrik.de
 ```
-## Contribute
-If you have problems please let us know via our [mailing list](http://lists.openstreetmap.org/listinfo/graphhopper).
-
 
 ## Start Development
 
@@ -55,23 +52,6 @@ Use one of the following snippets to start development with GraphHopper
 ```
 If you want direct access to the more low-level API you can use [this snippet](https://github.com/graphhopper/graphhopper/wiki/Low-Level-API).
 For more details on Android-usage have a look into this [Android site](https://github.com/graphhopper/graphhopper/wiki/Android)
-
-Use the following snippet in your pom.xml to integrate GraphHopper in your maven build:
-
-```xml
-<repositories>
-  <repository>
-    <id>sonatype-oss-public</id>
-    <url>https://oss.sonatype.org/content/groups/public/</url>
-    <releases>
-      <enabled>true</enabled>
-    </releases>
-    <snapshots>
-      <enabled>true</enabled>
-    </snapshots>
-  </repository>
-</repositories>
-```
 
 ### Debug
 
