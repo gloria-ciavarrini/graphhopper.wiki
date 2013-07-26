@@ -5,7 +5,8 @@ If you want to build GraphHopper from source look at the [[Developers]] page. Th
  * Download [jetty runner](http://www.eclipse.org/jetty/documentation/current/jetty-runner.html). For example [version 9.0.4](http://repo1.maven.org/maven2/org/eclipse/jetty/jetty-runner/9.0.4.v20130625/jetty-runner-9.0.4.v20130625.jar)
  * Download the [config example](https://raw.github.com/graphhopper/graphhopper/master/config-example.properties).
  * Download an OSM file. For example [berlin-latest.osm.pbf](http://download.geofabrik.de/europe/germany/berlin.html)
- * In my example the folder where I'll execute the next command contains berlin-latest.osm.pbf, config-example.properties, graphhopper-web-0.2-20130720.103500-2.war and jetty-runner-9.0.4.v20130625.jar
- * Now start jetty via: java -Dgraphhopper.config=config-example.properties -Dgraphhopper.osmreader.osm=berlin-latest.osm.pbf -jar jetty-runner-[version].jar --port 8989 graphhopper-web-[version].war
- * The first time you execute this it'll take ~30 seconds (for Berlin), further starts will only load the graph and will be much faster. You should see log statements but no exceptions and the last entry should be something like: ServerConnector:main: Started ServerConnector@35541d{HTTP/1.1}{0.0.0.0:8989}
+ * Starting jetty
+    * In my example the folder where I'll execute the next command contains berlin-latest.osm.pbf, config-example.properties, graphhopper-web-0.2-20130720.103500-2.war and jetty-runner-9.0.4.v20130625.jar
+    * Now start jetty via: java -Dgraphhopper.config=config-example.properties -Dgraphhopper.osmreader.osm=berlin-latest.osm.pbf -jar jetty-runner-[version].jar --port 8989 graphhopper-web-[version].war
+    * The first time you execute this it'll take ~30 seconds (for Berlin), further starts will only load the graph and will be much faster. You should see log statements but no exceptions and the last entry should be something like: ServerConnector:main: Started ServerConnector@35541d{HTTP/1.1}{0.0.0.0:8989}
  * Go to [http://localhost:8989/](http://localhost:8989/) and you should see Berlin. You should be able to click on the map and a route appears.
