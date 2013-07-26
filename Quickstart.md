@@ -10,3 +10,7 @@ If you want to build GraphHopper from source look at the [[Developers]] page. Th
     * Now start jetty via: java -Dgraphhopper.config=config-example.properties -Dgraphhopper.osmreader.osm=berlin-latest.osm.pbf -jar jetty-runner-[version].jar --port 8989 graphhopper-web-[version].war
     * The first time you execute this it'll take ~30 seconds (for Berlin), further starts will only load the graph and will be much faster. You should see log statements but no exceptions and the last entry should be something like: ServerConnector:main: Started ServerConnector@35541d{HTTP/1.1}{0.0.0.0:8989}
  * Go to [http://localhost:8989/](http://localhost:8989/) and you should see a map of Berlin. You should be able to click on the map and a route appears.
+
+## Troubleshooting
+
+ * Join the [mailing list](http://graphhopper.com/#developers) and do not hesitate to ask questions!
