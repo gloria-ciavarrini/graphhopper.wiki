@@ -7,4 +7,4 @@ If you want to build GraphHopper from source look at the [[Developers]] page. Th
  * Download an OSM file. For example [berlin-latest.osm.pbf](http://download.geofabrik.de/europe/germany/berlin.html)
  * In my example the folder where I'll execute the next command contains berlin-latest.osm.pbf, config-example.properties, graphhopper-web-0.2-20130720.103500-2.war and jetty-runner-9.0.4.v20130625.jar
  * Now start jetty via: java -Dgraphhopper.config=config-example.properties -Dgraphhopper.osmreader.osm=berlin-latest.osm.pbf -jar jetty-runner-[version].jar --port 8989 graphhopper-web-[version].war
- * Go to [http://localhost:8989/](http://localhost:8989/)
+ * Go to [http://localhost:8989/](http://localhost:8989/) and you should see berlin where you can click on it to route.
