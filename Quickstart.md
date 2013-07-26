@@ -1,4 +1,4 @@
-If you want to build GraphHopper from source look at the [[Developers]] page, where you additionally would need git, JDK instead JRE and some tooling. The following steps do only need the JRE, jetty, a war file and and OSM file.
+If you want to build GraphHopper from source look at the [[Developers]] page. The following steps are simpler and only need the JRE, jetty, a war file and and an OSM file.
 
  * Make sure JRE6,7 or 8 is installed
  * Download the latest and greatest [war file](https://oss.sonatype.org/content/groups/public/com/graphhopper/graphhopper-web/0.2-SNAPSHOT/) of GraphHopper.
