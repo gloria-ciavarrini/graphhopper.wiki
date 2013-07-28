@@ -9,7 +9,7 @@ If you want to build GraphHopper from source look at the [[Developers]] page. Th
 
 ## Troubleshooting
 
- * Make sure JRE7 or 8 is installed. If not get Java [here](http://java.com). Attention: JRE6 will only work with an older [jetty-runner of version 8](repo2.maven.org/maven2/org/mortbay/jetty/jetty-runner/)
+ * Make sure JRE7 or 8 is installed. If not get Java [here](http://java.com). Attention: JRE6 will only work with an older [jetty-runner of version 8](http://repo2.maven.org/maven2/org/mortbay/jetty/jetty-runner/)
  * Regarding step 5:
     * The folder should contain the following files: berlin-latest.osm.pbf, config-example.properties, graphhopper-web-0.2-20130720.103500-2.war and jetty-runner-9.0.4.v20130625.jar
     * The first time you execute this it'll take ~30 seconds (for Berlin), further starts will only load the graph and will be much faster. You should see log statements but no exceptions and the last entry should be something like: ServerConnector:main: Started ServerConnector@35541d{HTTP/1.1}{0.0.0.0:8989}
