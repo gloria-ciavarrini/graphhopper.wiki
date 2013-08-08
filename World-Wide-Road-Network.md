@@ -4,4 +4,4 @@ GraphHopper is able to handle world wide coverage for the [Openstreetmap road ne
 
 Then, to run the web service with this world wide graph 'only' 15GB are necessary. Without contraction hierarchy this would be about 9GB.
 
-The service is able to handle about 180 queries per second. Measured for CAR routing, real world requests, at least 100km long, on a linux machine with 8 cores and 32GB (hetzner.de), java 1.7.0_25, jetty 8.1.10 via custom QueryTorture class (10 worker threads).
+With CH the service is able to handle about 180 queries per second. Measured for CAR routing, real world requests, at least 100km long, on a linux machine with 8 cores and 32GB (hetzner.de), java 1.7.0_25, jetty 8.1.10 via custom QueryTorture class (10 worker threads).
