@@ -30,6 +30,8 @@ Use one of the following snippets to start development with GraphHopper
 ```java
  // Initialization for the API to be used on a desktop or server pc
  GraphHopperAPI gh = new GraphHopper().forServer();
+ // if you use example configuration you need to enable CH shortcuts
+ gh.setCHShortcuts(true, true);
  gh.load("graph-hopper-folder");
 
  // Offline API on Android
