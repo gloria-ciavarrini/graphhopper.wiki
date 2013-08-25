@@ -43,11 +43,11 @@ Use one of the following snippets to start development with GraphHopper
  gh.load("http://your-graphhopper-service.com/api");
 
  
- GHRequest request = new GHRequest(new GeoPoint(fromLat, fromLon), new GeoPoint(toLat, toLon));
- request.setAlgorithm("astar");
+ GHRequest request = new GHRequest(fromLat, fromLon, toLat, toLon);
+ request.setAlgorithm("astarbi");
  GHResponse response = gh.route(request);
  print(response.getDistance() + " " + response.getTime());
- PointList points = response.createPoints();
+ PointList points = response.getPoints();
  for(int i = 0; i < points.getSize(); i++) {
     add(point.getLatitude(i), point.getLongitude(i));
  }
