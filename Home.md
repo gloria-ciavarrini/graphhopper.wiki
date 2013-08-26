@@ -1,8 +1,8 @@
 Overview
 ---------------
- * [Overview](http://graphhopper.com/#overview)
+ * [Read Overview](http://graphhopper.com/#overview)
  * [[Add GraphHopper Maps to your Browser]]
- * [Twitter](https://twitter.com/graphhopp)
+ * [GraphHopper on Twitter](https://twitter.com/graphhopp)
 
 Development
 ---------------
