@@ -1,10 +1,10 @@
-Overview
+Users
 ---------------
  * [Read Overview](http://graphhopper.com/#overview)
  * [[Add GraphHopper Maps to your Browser]]
  * [GraphHopper on Twitter](https://twitter.com/graphhopp)
 
-Development
+Developers
 ---------------
  * [[Developers]]
    * [[Android]]
