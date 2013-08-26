@@ -1,3 +1,5 @@
+For a feature overview have a look at [this page](http://graphhopper.com/#overview)
+
 ## 0.2 still in development
  * breaking changes:
     * web service returns distance in meters (not km)
