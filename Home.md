@@ -11,5 +11,6 @@ Developers
    * [[Windows]]
  * [[Low-Level-API]]
  * [[World-Wide-Road-Network]]
+ * [[Changelog]]
  * [[Roadmap]]
  * [Contributors](https://github.com/graphhopper/graphhopper/blob/master/CONTRIBUTORS.md)
