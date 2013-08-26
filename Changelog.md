@@ -6,3 +6,13 @@
  * none-CH algorithms are 8% faster, CH algos improved by 1%
  * for CAR a load test gives us: 180 qps, from localhost to localhost it even was 300qps (8 core machine but nothing special or new)
  * several minor bug fixes and improvements
+
+## 0.1
+ * OSM import (osm or pbf)
+ * fast routing via memory efficient handling in Java
+ * optional CH routing
+ * web service can be consumed from Java or JavaScript, highly compressed
+ * initial android support
+ * FOOT, CAR and BIKE. but also custom vehicles are supported
+ * world wide coverage
+ * instructions
