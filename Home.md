@@ -1,7 +1,7 @@
 Overview
 ---------------
  * [Overview](http://graphhopper.com/#overview)
- * [[Add GraphHopper to Browser]]
+ * [[Add GraphHopper Maps to your Browser]]
  * [Twitter](https://twitter.com/graphhopp)
 
 Development
