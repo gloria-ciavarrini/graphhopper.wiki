@@ -1,6 +1,7 @@
 Overview
 ---------------
  * [Overview](http://graphhopper.com/#overview)
+ * [[Add GraphHopper to Browser]]
  * [Twitter](https://twitter.com/graphhopp)
 
 Development
