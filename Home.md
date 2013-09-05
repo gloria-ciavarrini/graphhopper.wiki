@@ -3,6 +3,7 @@ Users
  * [Read Overview](http://graphhopper.com/#overview)
  * [[Add GraphHopper Maps to your Browser]]
  * [GraphHopper on Twitter](https://twitter.com/graphhopp)
+ * GraphHopper is used at http://gpsies.com, http://navigator.tu-dresden.de, http://wanderreitkarte.de, ...
 
 Developers
 ---------------
