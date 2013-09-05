@@ -6,7 +6,7 @@ Users
 
 Developers
 ---------------
- * [[QuickStart]]
+ * [[Quickstart]]
  * [[Developers]]
    * [[Android]]
    * [[Windows]]
