@@ -1,6 +1,6 @@
 ## Get Demo
 
-[Download GraphHopper Demo](http://graphhopper.com/#download)
+[Download GraphHopper Demo APK](http://graphhopper.com/#download)
 
 ## Set-up Development
 As starting point you can use [the demo project](https://github.com/graphhopper/graphhopper/tree/master/android) which can be used from Eclipse or NetBeans via maven command line.
