@@ -6,4 +6,4 @@ Then, to run the web service with this world wide graph 'only' 15GB are necessar
 
 With CH the service is able to handle about 180 queries per second (from localhost to localhost this was 300qps). Measured for CAR routing, real world requests, at least 100km long, on a linux machine with 8 cores and 32GB (hetzner.de), java 1.7.0_25, jetty 8.1.10 via custom QueryTorture class (10 worker threads).
 
- * Try to disabling NUMA -> http://engineering.linkedin.com/performance/optimizing-linux-memory-management-low-latency-high-throughput-databases
+ * TODO Try out to disable NUMA -> http://engineering.linkedin.com/performance/optimizing-linux-memory-management-low-latency-high-throughput-databases
