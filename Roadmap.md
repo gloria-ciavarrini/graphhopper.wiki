@@ -5,9 +5,5 @@ GraphHopper is an open source project and there are no deadlines. Still you can 
  * Public transit: Time dependent graphs + algorithms and possibility to import GTFS
  
 **Done**
-
- * Route instructions
- * Implement OSM import for bike/foot
- * More compact graph (nodes along a way are stored in a separate storage => faster and reduced RAM usage)
- * Made routing working world wide. Make German-sized networks working on Android.
- * Made routing faster via bidirectional algorithms, contraction hierarchies, graph sorting, better OSM integration and some fine tuning.
+ 
+ * See: https://github.com/graphhopper/graphhopper/blob/master/core/files/changelog.txt
