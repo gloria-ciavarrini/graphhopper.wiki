@@ -26,6 +26,8 @@ Import Sources as Android project. If you want to customize graphhopper itself d
  1. `cd graphhopper; ./graphhopper.sh eclipse`
  2. Refresh your Eclipse project and use it.
 
+See [this](https://lists.openstreetmap.org/pipermail/graphhopper/2013-November/000501.html) for the discussion.
+
 **Maps**
 
 Now that you have a running android app you need to copy somehow the routing and maps data. 
