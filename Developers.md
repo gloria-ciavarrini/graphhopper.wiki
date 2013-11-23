@@ -5,7 +5,7 @@ Windows user can find a quick guide [here](https://github.com/graphhopper/graphh
 ```bash
 $ git clone git://github.com/graphhopper/graphhopper.git
 $ cd graphhopper
-$ ./graphhopper.sh web europre_germany_bayern_unterfranken.pbf
+$ ./graphhopper.sh web europe_germany_bayern_unterfranken.pbf
 ```
 
   1. These steps make a part of Germany routable. It'll download and unzip the osm file.
