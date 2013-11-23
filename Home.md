@@ -1,13 +1,13 @@
 Users
 ---------------
  * [Read Overview](http://graphhopper.com/#overview)
- * [[Quickstart]]
  * [[Add GraphHopper Maps to your Browser]]
  * [GraphHopper on Twitter](https://twitter.com/graphhopp)
 
 Developers
 ---------------
- * [[Developers]]
+ * [[Quickstart]] - only JRE required
+ * [[Developers]] - git checkout and IDE setup etc
    * [[Android]]
    * [[Windows]]
  * [[World-Wide-Road-Network]]
