@@ -10,7 +10,6 @@ Developers
  * [[Developers]]
    * [[Android]]
    * [[Windows]]
- * [[Low-Level-API]]
  * [[World-Wide-Road-Network]]
  * [[Changelog]]
  * [[Roadmap]]
