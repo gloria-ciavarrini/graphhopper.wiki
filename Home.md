@@ -13,4 +13,3 @@ Developers
  * [[World-Wide-Road-Network]]
  * [Changelog](https://github.com/graphhopper/graphhopper/blob/master/core/files/changelog.txt)
  * [[Roadmap]]
- * [Contributors](https://github.com/graphhopper/graphhopper/blob/master/CONTRIBUTORS.md)
