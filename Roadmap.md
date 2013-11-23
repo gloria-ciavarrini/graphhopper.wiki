@@ -6,4 +6,5 @@ GraphHopper is an open source project and there are no deadlines. Still you can 
  
 **Done**
  
+ * See: https://github.com/graphhopper/graphhopper/issues?page=1&state=closed
  * See: https://github.com/graphhopper/graphhopper/blob/master/core/files/changelog.txt
