@@ -11,6 +11,6 @@ Developers
    * [[Android]]
    * [[Windows]]
  * [[World-Wide-Road-Network]]
- * [[Changelog]]
+ * [Changelog](https://github.com/graphhopper/graphhopper/blob/master/core/files/changelog.txt)
  * [[Roadmap]]
  * [Contributors](https://github.com/graphhopper/graphhopper/blob/master/CONTRIBUTORS.md)
