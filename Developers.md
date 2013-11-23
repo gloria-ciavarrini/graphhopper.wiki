@@ -1,6 +1,6 @@
 ## Try out
 
-Windows user can find a quick guide [here](https://github.com/graphhopper/graphhopper/wiki/Windows). Before you start install jdk6 or jdk7 and do:
+For a start in 6 step which requires only the JRE have a look [here](https://github.com/graphhopper/graphhopper/wiki/Quickstart). Windows user can find a quick guide [here](https://github.com/graphhopper/graphhopper/wiki/Windows). Before you start install jdk6 or jdk7 and do:
 
 ```bash
 $ git clone git://github.com/graphhopper/graphhopper.git
