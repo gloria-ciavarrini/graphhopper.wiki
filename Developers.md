@@ -5,7 +5,7 @@ Windows user can find a quick guide [here](https://github.com/graphhopper/graphh
 ```bash
 $ git clone git://github.com/graphhopper/graphhopper.git
 $ cd graphhopper
-$ ./graphhopper.sh web europe_germany_bayern_unterfranken.pbf
+$ ./graphhopper.sh web europe_germany_berlin.pbf
 ```
 
   1. These steps make a part of Germany routable. It'll download and unzip the osm file.
@@ -16,7 +16,6 @@ $ ./graphhopper.sh web europe_germany_bayern_unterfranken.pbf
 ```bash
 For you favourite area do 
 $ ./graphhopper.sh web europe_france.pbf
-$ ./graphhopper.sh web europe_germany_berlin.pbf
 $ ./graphhopper.sh web north-america_us_new-york.pbf
 # the format follows the link structure at http://download.geofabrik.de
 ```
@@ -84,7 +83,7 @@ Take the MAVEN_OPTS to setup a different IDE e.g. the -Dgraphhopper.config 'tric
 
 ### Notes
 
-In order to integrate GraphHopper into your application you could use some lower level classes to get more power out of it. E.g. query the graph by a geo point (latitude,longitude) - for that you get one of the implementations of Location2IDIndex. Then use that point to query a RoutingAlgorithm implementation.
+In order to integrate GraphHopper into your application you could use some lower level classes. E.g. query the graph by a geo point (latitude,longitude) - for that you get one of the implementations of LocationIndex. Then use the QueryResult to query a RoutingAlgorithm implementation.
 
 If you develop for Android have a look into the android subfolder. For smallish graph (e.g. size of Berlin) use a RAMDataAccess driven GraphStorage (loads all into memory). For larger ones use the ContractionHierarchies preparation class and MMapDataAccess to avoid OutOfMemoryErrors. 
 
@@ -96,11 +95,9 @@ If you develop a web application have a look into the web demo ('web' subfolder)
 
 ## Web Service Deployment
 
-For simplicity you could just start jetty from maven and schedule it as background job: `nohup ./graphhopper.sh web unterfranken.osm`. Then your service should be accessible on port 8989. For production usage this is not recommended.
+For simplicity you could just start jetty from maven and schedule it as background job: `nohup ./graphhopper.sh web europe_germany_berlin.pbf`. Then your service should be accessible on port 8989.
 
-Instead install the latest jetty (8 or 9) as a service. Tomcat should also work. Then create a war file via `mvn clean war:war` and copy it from the target/ folder to your jetty installation. Then copy web/config.properties also there and change this properties file to point to the required graphhopper folder.
-
-Increase the Xmx/Xms values of your jetty server e.g. for world wide coverage with a hierarchical graph I do the following in bin/jetty.sh
+For production usage you can install the latest jetty (8 or 9) as a service. Tomcat should also work. Then create a war file via `mvn clean war:war` and copy it from the target/ folder to your jetty installation. Then copy web/config.properties also there and change this properties file to point to the required graphhopper folder. Increase the Xmx/Xms values of your jetty server e.g. for world wide coverage with a hierarchical graph I do the following in bin/jetty.sh
 ```bash
 export JAVA=java-home/bin/java
 export JAVA_OPTIONS="-server -Xconcurrentio -Xmx15000m -Xms15000m"
@@ -109,7 +106,7 @@ export JAVA_OPTIONS="-server -Xconcurrentio -Xmx15000m -Xms15000m"
 For [[World-Wide-Road-Network]] we have a separate wiki page.
 
 Important notes:
- * none-hierarchical graphs should be limited to a certain distance otherwise you'll require lots of RAM per request!
+ * none-hierarchical graphs should be limited to a certain distance otherwise you'll require lots of RAM per request! See https://github.com/graphhopper/graphhopper/issues/104
  * if you have strange speed problems which could be related to low memory you can try to [entire disable swap](http://askubuntu.com/questions/103915/how-do-i-configure-swappiness). Or just try it out via `sudo swapoff -a`. Swapping out is very harmful to Java programs especially when the GC kicks in.
 
 ## Technical Overview
@@ -118,17 +115,17 @@ To get a better understanding also take a look in the source code, especially in
 
 ### 1. Data Import
 
-The default import is done via OSMReader which imports OpenStreetMap data. You can configure it via API or use the graphhopper.sh script which utilizes the config.properties where you can specify if it should read CAR, FOOT etc or all at once. You'll have to make sure that you allocate enough memory for your specific graph (E.g. ~1GB for Germany). The import process shouldn't take that long. E.g. complete germany with 30mio edges and 30mio nodes takes about 20 minutes on my oldish laptop. Additionally it will take time if you choose osmreader.chShortcuts=fastest in the config.properties which will dramatically improve query time.
+The default import is done via OSMReader which imports OpenStreetMap data. You can configure it via API or use the graphhopper.sh script which utilizes the config.properties where you can specify if it should read CAR, FOOT etc or all at once. You'll have to make sure that you allocate enough memory for your specific graph (E.g. ~1GB for Germany) e.g. `export JAVA_OPTS="-Xmx1g"`. The import process is fast e.g. complete germany takes about 10 minutes on my oldish laptop. Additionally it will take time if you choose osmreader.chShortcuts=fastest in the config.properties which will dramatically improve query time.
 
 ### 2. The Graph
 
-To process algorithms you need a _Graph_. At the moment there is one main implementation GraphStorage which can be used: 
+To process algorithms you need a _Graph_. At the moment there is one main implementation GraphHopperStorage which can be used: 
   * in-memory with a safe/flush option (RAMDataAccess) and 
   * a memory mapped (MMapDataAccess).
 
 The interface _Graph_ is developed in the sense that the implementation can be as much efficient as possible - i.e. node ids and edge ids are successive (and so are just _indices_) and in the range of 0 to MAX-1. This design could be used to have an array-like structure in the underlying DataAccess implementation like it is currently the case.
 
-The data layout for the two DataAccess objects in GraphStorage called 'nodes' and 'edges' is the following:
+The data layout for the DataAccess objects in GraphHopperStorage called 'nodes' and 'edges' is the following:
 
 ![storage layout](http://karussell.files.wordpress.com/2013/08/wiki-graph.png)
 
@@ -141,8 +138,6 @@ Some explanations:
 For some algorithms there are special implementations of the Graph. E.g. there is a LevelGraphStorage which is a Graph with the possibility to store shortcut edges and a level for every node. This special storage is necessary for _Contraction Hierarchies_. For this the graph needs also some preprocessing (which can take several hours for bigger areas like Europe) which is done in the OSMReader when configured (osmreader.chShortcuts=fastest) or via API in PrepareContractionHierarchies. In order to use the shortcuts and get the benefits of the optimized graph you must use the algorithm returned from createAlgo() in the preparation class.
 
 A LevelGraphStorage (and all subclasses of GraphStorage) cannot read files created with GraphStorage and vice versa. Also there is a file version which is changed if the data structure of GraphHopper gets incompatible to the previous versions.
-
-The neo4j and tinkerpop implementations in _graphhopper-experiments_ are highly experimental und no longer supported/recommended.
 
 ### 3. The Algorithms
 
