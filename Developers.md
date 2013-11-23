@@ -5,7 +5,7 @@ Windows user can find a quick guide [here](https://github.com/graphhopper/graphh
 ```bash
 $ git clone git://github.com/graphhopper/graphhopper.git
 $ cd graphhopper
-$ ./graphhopper.sh web unterfranken.osm
+$ ./graphhopper.sh web europre_germany_bayern_unterfranken.pbf
 ```
 
   1. These steps make a part of Germany routable. It'll download and unzip the osm file.
@@ -15,9 +15,9 @@ $ ./graphhopper.sh web unterfranken.osm
 
 ```bash
 For you favourite area do 
-$ ./graphhopper.sh web europe_france.osm
-$ ./graphhopper.sh web europe_germany_berlin.osm
-$ ./graphhopper.sh web north-america_us_new-york.osm
+$ ./graphhopper.sh web europe_france.pbf
+$ ./graphhopper.sh web europe_germany_berlin.pbf
+$ ./graphhopper.sh web north-america_us_new-york.pbf
 # the format follows the link structure at http://download.geofabrik.de
 ```
 
