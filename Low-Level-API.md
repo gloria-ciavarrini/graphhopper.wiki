@@ -17,7 +17,7 @@ Use this raw API with care and only if you know what you're doing. This API will
         // Load graph
         GraphStorage graph = gb.load();
         // Load index
-        Location2IDIndex index = new Location2NodesNtree(graph, new RAMDirectory("graphhopper-folder", true));
+        LocationIndex index = new LocationIndexTree(graph, new RAMDirectory("graphhopper-folder", true));
         if (!index.loadExisting())
         {
             throw new IllegalStateException("location2id index cannot be loaded!");
