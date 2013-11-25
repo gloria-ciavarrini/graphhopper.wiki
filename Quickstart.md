@@ -1,6 +1,6 @@
 If you want to build GraphHopper from source look at the [[Developers]] page. The following steps are simpler and only need the JRE, jetty, a war file and and an OSM file.
 
- 1. Download the [graphhopper war file](https://oss.sonatype.org/content/groups/public/com/graphhopper/graphhopper-web/0.2/)
+ 1. Download the [graphhopper war file](http://oss.sonatype.org/content/groups/public/com/graphhopper/graphhopper-web/0.2/graphhopper-web-0.2.war)
  2. Download [jetty runner](http://www.eclipse.org/jetty/documentation/current/jetty-runner.html). For example [version 9.0.4](http://repo1.maven.org/maven2/org/eclipse/jetty/jetty-runner/9.0.4.v20130625/jetty-runner-9.0.4.v20130625.jar).
  3. Download the [config example](https://raw.github.com/graphhopper/graphhopper/master/config-example.properties).
  4. Download an OSM file. For example [berlin-latest.osm.pbf](http://download.geofabrik.de/europe/germany/berlin.html)
