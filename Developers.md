@@ -10,7 +10,7 @@ $ cd graphhopper
 $ ./graphhopper.sh web europe_germany_berlin.pbf
 ```
 
-  1. These steps make a part of Germany routable. It'll download and unzip the osm file.
+  1. These steps make the Berlin area routable. It'll download and unzip the osm file.
   2. It builds the graphhopper jars. If Maven is not available it will automatically download it.
   3. Then it creates routable files for graphhopper in unterfranken-gh. It'll skip this step if files are already present.
   4. Also check the [android version](https://github.com/graphhopper/graphhopper/wiki/Android)
