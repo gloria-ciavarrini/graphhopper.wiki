@@ -1,4 +1,4 @@
-### Outdated - see unit tests for LocationIndexTree usage!
+### This wiki is outdated - see unit tests for up to date usage pattern of LocationIndexTree!
 
 Use this raw API with care and only if you know what you're doing. This API will likely break more often than the preferred 'graphHopper.route' API.
 
