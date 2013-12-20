@@ -8,6 +8,7 @@ Now, before you proceed install git and jdk6 or jdk7. Then do:
 $ git clone git://github.com/graphhopper/graphhopper.git
 $ cd graphhopper
 $ ./graphhopper.sh web europe_germany_berlin.pbf
+# now go to http://localhost:8989/
 ```
 
   1. These steps make the Berlin area routable. It'll download and unzip the osm file.
