@@ -10,6 +10,7 @@ Developers
  * [[Developers]] - git checkout and IDE setup etc
    * [[Android]]
    * [[Windows]]
+ * [Slides from FOSDEM 2014](http://graphhopper.com/public/slides/)
  * [[World-Wide-Road-Network]]
  * [Changelog](https://github.com/graphhopper/graphhopper/blob/master/core/files/changelog.txt)
  * [[Roadmap]]
