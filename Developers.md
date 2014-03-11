@@ -26,34 +26,8 @@ $ ./graphhopper.sh web north-america_us_new-york.pbf
 
 Open the project with NetBeans or enable Maven in your IDE. [Maven](http://maven.apache.org/download.cgi) is downloaded to ```graphhopper/maven``` if not installed when executing graphhopper.sh.
 
-Use one of the following snippets to start development with GraphHopper 
+Have a look into the [Java API documentation](https://github.com/graphhopper/graphhopper/tree/master/docs/core/) for further details.
 
-```java
- // Initialization for the API to be used on a desktop or server pc
- GraphHopperAPI gh = new GraphHopper().forServer();
- // if you use example configuration you need to enable CH shortcuts
- ((GraphHopper) gh).setCHShortcuts(true, true);
- gh.load("graph-hopper-folder");
-
- // Offline API on Android
- GraphHopperAPI gh = new GraphHopper().forMobile();
- gh.load("graph-hopper-folder");
-
- // Online: Connect to your own hosted graphhopper web service, for GraphHopperWeb see the 'web' sub project
- GraphHopperAPI gh = new GraphHopperWeb();
- gh.load("http://your-graphhopper-service.com/api");
-
- 
- GHRequest request = new GHRequest(fromLat, fromLon, toLat, toLon);
- request.setAlgorithm("astarbi");
- GHResponse response = gh.route(request);
- print(response.getDistance() + " " + response.getTime());
- PointList points = response.getPoints();
- for(int i = 0; i < points.getSize(); i++) {
-    add(point.getLatitude(i), point.getLongitude(i));
- }
-```
-If you want direct access to the more low-level API you can use [this snippet](https://github.com/graphhopper/graphhopper/wiki/Low-Level-API).
 For more details on Android-usage have a look into this [Android site](https://github.com/graphhopper/graphhopper/wiki/Android)
 
 ### Debug
