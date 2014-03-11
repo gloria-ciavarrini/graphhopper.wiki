@@ -73,6 +73,8 @@ If you develop a web application have a look into the web demo ('web' subfolder)
 
 For simplicity you could just start jetty from maven and schedule it as background job: `nohup ./graphhopper.sh web europe_germany_berlin.pbf`. Then your service should be accessible on port 8989.
 
+The Web API documentation is [here](https://github.com/graphhopper/graphhopper/tree/master/docs/web)
+
 For production usage you can install the latest jetty (8 or 9) as a service. Tomcat should also work. Then create a war file via `mvn clean war:war` and copy it from the target/ folder to your jetty installation. Then copy web/config.properties also there and change this properties file to point to the required graphhopper folder. Increase the Xmx/Xms values of your jetty server e.g. for world wide coverage with a hierarchical graph I do the following in bin/jetty.sh
 ```bash
 export JAVA=java-home/bin/java
