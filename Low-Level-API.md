@@ -1,4 +1,8 @@
-### This wiki is outdated - see unit tests for up to date usage pattern of LocationIndexTree!
+## Documentation is now directly in the source tree
+
+[Java API documentation](https://github.com/graphhopper/graphhopper/tree/master/docs/core/)
+
+## Old Docs
 
 Use this raw API with care and only if you know what you're doing. This API will likely break more often than the preferred 'graphHopper.route' API.
 
