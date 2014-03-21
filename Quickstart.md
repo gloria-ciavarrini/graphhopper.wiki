@@ -1,3 +1,5 @@
+The latest [0.3 has a different intro](https://github.com/graphhopper/graphhopper/blob/master/docs/web/quickstart.md)
+
 If you want to build GraphHopper from source look at the [[Developers]] page. The following steps are simpler and only need the JRE, jetty, a war file and and an OSM file.
 
  1. Download the [graphhopper war file](http://oss.sonatype.org/content/groups/public/com/graphhopper/graphhopper-web/0.2/graphhopper-web-0.2.war)
