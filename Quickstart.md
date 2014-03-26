@@ -1,4 +1,4 @@
-## Use the latest [quickstart guide](https://github.com/graphhopper/graphhopper/blob/master/docs/web/quickstart.md)
+## Use the latest quickstart guide [here](https://github.com/graphhopper/graphhopper/blob/master/docs/web/quickstart.md)
 
 ### Old quickstart:
 
