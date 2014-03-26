@@ -1,6 +1,6 @@
-Please use the latest [quickstart guide](https://github.com/graphhopper/graphhopper/blob/master/docs/web/quickstart.md)
+## Use the latest [quickstart guide](https://github.com/graphhopper/graphhopper/blob/master/docs/web/quickstart.md)
 
-### Old quickstart
+### Old quickstart:
 
 If you want to build GraphHopper from source look at the [[Developers]] page. The following steps are simpler and only need the JRE, jetty, a war file and and an OSM file.
 
