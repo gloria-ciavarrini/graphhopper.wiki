@@ -1,5 +1,6 @@
-## The most up to date quickstart for developers 
-is now in the [source](https://github.com/graphhopper/graphhopper/blob/master/docs/core/quickstart-from-source.md)
+# Update
+
+The most up to date quickstart for developers is now in the [source](https://github.com/graphhopper/graphhopper/blob/master/docs/core/quickstart-from-source.md)
 
 ### Older docs:
 ## Try out
