@@ -1,5 +1,1 @@
-## Documentation is now directly in the source tree
-
-[Java API documentation](https://github.com/graphhopper/graphhopper/tree/master/docs/core/)
-
-The low level API is now [here](https://github.com/graphhopper/graphhopper/blob/master/docs/core/low-level-api.md)
+The wiki pages are deprecated for >= 0.3, please refer to the documentation [in the source](https://github.com/graphhopper/graphhopper/blob/master/docs/core/low-level-api.md).
