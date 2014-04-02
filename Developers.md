@@ -1,8 +1,7 @@
-# Update
+# Deprecated Wikis
 
-The most up to date quickstart for developers is now in the [source](https://github.com/graphhopper/graphhopper/blob/master/docs/core/quickstart-from-source.md)
+The wiki pages are deprecated for >= 0.3, please refer to the documentation [in the source](https://github.com/graphhopper/graphhopper/blob/master/docs/core/quickstart-from-source.md).
 
-### Older docs:
 ## Try out
 
 For a start which requires only the JRE have a look [here](https://github.com/graphhopper/graphhopper/wiki/Quickstart). Windows user can find a quick guide [here](https://github.com/graphhopper/graphhopper/wiki/Windows). 
