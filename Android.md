@@ -1,6 +1,6 @@
 # Deprecated Wikis
 
-The wiki pages are deprecated for >= 0.3, please refer to the documentation [in the source](https://github.com/graphhopper/graphhopper/blob/master/docs/index.md).
+The wiki pages are deprecated for >= 0.3, please refer to the documentation [in the source](https://github.com/graphhopper/graphhopper/blob/master/docs/android/index.md).
 
 ## Set-up Development
 As starting point you can use [the demo project](https://github.com/graphhopper/graphhopper/tree/master/android) which can be used from Eclipse or NetBeans via maven command line.
