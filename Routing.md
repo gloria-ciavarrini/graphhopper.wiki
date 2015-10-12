@@ -23,3 +23,10 @@ The class GHRequest is a GraphHopper request wrapper to simplify requesting Grap
     * _points_ List of stopover points in order: start, 1st stop, 2nd stop, ..., end;
     * _favoredHeadings_ List of favored headings for starting (start point) and arrival (via and end points).
 Headings are north based azimuth (clockwise) in (0, 360) or NaN for equal preference.
+
+### Options
+* setVehicle
+* setWeighting
+* setAlgorithm
+
+##
